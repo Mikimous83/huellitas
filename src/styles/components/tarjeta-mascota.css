@@ -343,7 +343,7 @@
   padding: 3px 12px;
   border-radius: 50px;
   background-color: #fff1ec;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -627,7 +627,7 @@
 /* La opción elegida "se levanta" en blanco */
 .segmento-opcion.activo{
   background-color: var(--color-blanco);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   box-shadow: 0 4px 12px rgba(45, 58, 74, 0.12);
 }
 
@@ -652,7 +652,7 @@
   border: 1.5px solid #f6d5cd;
   border-radius: 12px;
   background-color: var(--color-blanco);
-  color: #e74c3c;
+  color: #c0392b;
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;

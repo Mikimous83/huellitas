@@ -157,7 +157,8 @@ export default function Portada() {
 
           {/* Nombre de la mascota que se muestra + puntitos para elegir */}
           <div className="hero-pie">
-            <Link className="hero-nombre" to={rutaDe('contacto', { mascota: m.id })} aria-label={`Adoptar a ${m.nombre}`}>
+            <Link className="hero-nombre" to={rutaDe('contacto', { mascota: m.id })}>
+              <span className="sr-only">Adoptar a </span>
               <strong>{m.nombre}</strong>
               <span>{nombreEspecie(m.especie)} · {m.edad}</span>
               <i className="fa-solid fa-arrow-right"></i>

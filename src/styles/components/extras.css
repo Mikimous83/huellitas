@@ -23,7 +23,7 @@
   justify-content: center;
   gap: 8px;
   background-color: var(--color-blanco);
-  color: var(--color-primario);
+  color: var(--color-primario-texto);
   border-color: #ffd5c8;
 }
 
@@ -37,7 +37,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background-color: #25d366;
+  background-color: #0f7a3e;          /* verde WhatsApp oscurecido: el blanco encima pasa AA */
   color: var(--color-blanco);
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
 }
@@ -53,7 +53,7 @@
 
 .boton-blanco{
   background-color: var(--color-blanco);
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 

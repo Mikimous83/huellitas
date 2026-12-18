@@ -107,7 +107,7 @@ export default function TarjetaMascota({ mascota: m, orden = 0 }) {
         <p>{m.descripcion}</p>
         <div className="tarjeta-botones">
           {/* Ficha completa de la mascota */}
-          <Link className="boton boton-contorno" to={rutaMascota(m.id)} aria-label={`Conocer a ${m.nombre}`}>
+          <Link className="boton boton-contorno" to={rutaMascota(m.id)} aria-label={`Conóceme, soy ${m.nombre}`}>
             Conóceme
           </Link>
           {soloPadrino
@@ -119,7 +119,7 @@ export default function TarjetaMascota({ mascota: m, orden = 0 }) {
             : (
               // Lleva al formulario con la mascota ya elegida
               <Link className="boton boton-primario" to={rutaDe('contacto', { mascota: m.id })}
-                    aria-label={reservado ? `Unirme a la lista de espera de ${m.nombre}` : `Adoptar a ${m.nombre}`}>
+                    aria-label={reservado ? `En espera: anotarme en la lista de ${m.nombre}` : `Adoptar a ${m.nombre}`}>
                 {reservado ? <>En espera <i className="fa-solid fa-hourglass-half"></i></> : <>Adoptar <i className="fa-solid fa-paw"></i></>}
               </Link>
             )}

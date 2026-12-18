@@ -1,0 +1,21 @@
+# API de Huellitas en Render (plan gratuito).
+# Render lee este archivo al crear el servicio con "New > Blueprint".
+services:
+  - type: web
+    name: huellitas-api
+    runtime: python
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/salud
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLAVE_SECRETA
+        generateValue: true
+      - key: CORS_ORIGENES
+        sync: false

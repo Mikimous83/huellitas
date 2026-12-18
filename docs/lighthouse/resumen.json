@@ -1,0 +1,90 @@
+[
+  {
+    "pagina": "inicio",
+    "equipo": "movil",
+    "rendimiento": 72,
+    "accesibilidad": 96,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "5.6 s",
+    "cls": "0.008",
+    "tbt": "70 ms"
+  },
+  {
+    "pagina": "inicio",
+    "equipo": "escritorio",
+    "rendimiento": 97,
+    "accesibilidad": 96,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "1.2 s",
+    "cls": "0.005",
+    "tbt": "0 ms"
+  },
+  {
+    "pagina": "mascotas",
+    "equipo": "movil",
+    "rendimiento": 71,
+    "accesibilidad": 94,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "6.1 s",
+    "cls": "0",
+    "tbt": "40 ms"
+  },
+  {
+    "pagina": "mascotas",
+    "equipo": "escritorio",
+    "rendimiento": 98,
+    "accesibilidad": 94,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "1.1 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  },
+  {
+    "pagina": "detalle",
+    "equipo": "movil",
+    "rendimiento": 73,
+    "accesibilidad": 96,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "5.0 s",
+    "cls": "0",
+    "tbt": "20 ms"
+  },
+  {
+    "pagina": "detalle",
+    "equipo": "escritorio",
+    "rendimiento": 98,
+    "accesibilidad": 96,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "1.1 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  },
+  {
+    "pagina": "tienda",
+    "equipo": "movil",
+    "rendimiento": 79,
+    "accesibilidad": 94,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "4.1 s",
+    "cls": "0",
+    "tbt": "0 ms"
+  },
+  {
+    "pagina": "tienda",
+    "equipo": "escritorio",
+    "rendimiento": 99,
+    "accesibilidad": 94,
+    "practicas": 100,
+    "seo": 100,
+    "lcp": "0.8 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  }
+]
