@@ -13,6 +13,7 @@ import almacen
 from config import VISITA_HORAS
 from modelos import EstadoVisita, VisitaCambio, VisitaNueva, dias_de_visita
 from seguridad import Limitador, requiere_admin
+from tiempo_real import hub
 
 router = APIRouter(prefix="/api/visitas", tags=["Visitas"])
 limite = Limitador(maximo=3, segundos=1800)
@@ -64,6 +65,8 @@ def agendar(req: Request, datos: VisitaNueva):
     if not guardada:
         raise HTTPException(status.HTTP_409_CONFLICT,
                             f"Alguien acaba de reservar ese horario con {mascota['nombre']}. Elige otro, por favor.")
+    # Todos los que miran el calendario de esta mascota ven el horario ocupado al instante
+    hub.avisar("visita", mascota=datos.mascota, mascota_nombre=mascota["nombre"], fecha=fecha, hora=datos.hora)
     return {"id": nueva["id"], "mascota": mascota["nombre"], "fecha": fecha, "hora": datos.hora}
 
 
@@ -85,7 +88,11 @@ def cambiar(id_: str, cambio: VisitaCambio):
     if fila["estado"] == "cancelada" and cambio.estado not in {None, "cancelada"}:
         if (fila["fecha"], fila["hora"]) in _ocupados(fila["mascota"]):
             raise HTTPException(status.HTTP_409_CONFLICT, "Ese horario ya lo tomó otra persona.")
-    return almacen.visitas.actualizar(id_, cambio.model_dump(exclude_none=True))
+    actualizada = almacen.visitas.actualizar(id_, cambio.model_dump(exclude_none=True))
+    if cambio.estado and cambio.estado != fila["estado"] and "cancelada" in {cambio.estado, fila["estado"]}:
+        tipo = "horario_libre" if cambio.estado == "cancelada" else "visita"
+        hub.avisar(tipo, mascota=fila["mascota"], mascota_nombre=fila["mascota_nombre"], fecha=fila["fecha"], hora=fila["hora"])
+    return actualizada
 
 
 @router.delete("/{id_}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(requiere_admin)],

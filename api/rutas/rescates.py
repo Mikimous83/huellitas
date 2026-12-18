@@ -15,6 +15,7 @@ import almacen
 from fotos import borrar_foto, guardar_foto, slug
 from modelos import RescateCambio, RescateNuevo
 from seguridad import Limitador, requiere_admin
+from tiempo_real import hub
 
 router = APIRouter(prefix="/api/rescates", tags=["Rescates de la comunidad"])
 limite = Limitador(maximo=3, segundos=3600)
@@ -87,6 +88,8 @@ def aprobar(id_: str):
         "convive": {"ninos": None, "perros": None, "gatos": None},
         "gustos": [],
     })
+    hub.avisar("rescate", mascota=mascota_id, mascota_nombre=r["nombre"])
+    hub.avisar("mascotas")
     return almacen.rescates.actualizar(id_, {"estado": "publicado", "mascota_id": mascota_id})
 
 

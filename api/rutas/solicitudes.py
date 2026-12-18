@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 import almacen
 from modelos import EstadoSolicitud, SolicitudCambio, SolicitudNueva
 from seguridad import Limitador, requiere_admin
+from tiempo_real import hub
 
 router = APIRouter(prefix="/api/solicitudes", tags=["Solicitudes de adopción"])
 
@@ -37,6 +38,7 @@ def enviar(req: Request, solicitud: SolicitudNueva):
         "mascota_nombre": mascota["nombre"],
     }
     almacen.solicitudes.agregar(nueva)
+    hub.avisar("solicitud", mascota=mascota["id"], mascota_nombre=mascota["nombre"])
     return {"id": nueva["id"], "mascota": mascota["nombre"]}
 
 

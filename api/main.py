@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 import errores
 from config import CARPETA_FOTOS, CORS_ORIGENES, MANTENIMIENTO
 from rutas import (auth, boletin, club, colecciones, estadisticas, mascotas, reportes, rescates, solicitudes,
-                   testimonios, visitas)
+                   testimonios, tiempo_real, visitas)
 
 app = FastAPI(
     title="API de Huellitas",
@@ -45,7 +45,8 @@ app.add_middleware(
 
 for router in (mascotas.router, solicitudes.router, visitas.router, rescates.router, testimonios.router,
                club.router, reportes.router, colecciones.eventos, colecciones.productos, colecciones.aliados,
-               colecciones.guias, colecciones.lugares, boletin.router, estadisticas.router, auth.router):
+               colecciones.guias, colecciones.lugares, boletin.router, estadisticas.router, auth.router,
+               tiempo_real.router):
     app.include_router(router)
 
 CARPETA_FOTOS.mkdir(exist_ok=True)

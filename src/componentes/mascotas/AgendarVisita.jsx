@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useState } from 'react';
+import { claveEvento, useTiempoRealStore } from '../../stores/tiempoReal.js';
 import AvisoError from '../comunes/AvisoError.jsx';
 import ErrorCampo from '../comunes/ErrorCampo.jsx';
 import { useCarga } from '../../hooks/useCarga.js';
@@ -29,10 +30,30 @@ export default function AgendarVisita({ mascota }) {
   const [enviando, setEnviando] = useState(false);
   const [lista, setLista] = useState(null);
 
+  const [avisoVivo, setAvisoVivo] = useState('');
+  const personas = useTiempoRealStore((s) => s.personas);
+  const conectado = useTiempoRealStore((s) => s.conectado);
+
   const conLibres = (dias ?? []).filter((d) => d.horas.some((h) => h.libre));
   // Si aún no eligió día, se muestra el primero con horarios libres
   const diaActivo = (dias ?? []).find((d) => d.fecha === fecha) ?? conLibres[0];
   const invalido = (c) => (errores[c] ? { 'aria-invalid': true, 'aria-describedby': `error-${c}` } : {});
+
+  // Tiempo real: si otra persona reserva o libera un horario de esta mascota, el calendario se
+  // actualiza solo; si tomó justo la hora elegida, se avisa y se pide otra.
+  const alEvento = useEffectEvent((e) => {
+    recargar();
+    if (e.tipo === 'visita' && e.hora === hora && e.fecha === diaActivo?.fecha) {
+      setHora('');
+      setAvisoVivo(`Alguien acaba de reservar ese horario (${horaBonita(e.hora)}). Elige otro, por favor.`);
+    }
+  });
+
+  useEffect(() => useTiempoRealStore.subscribe((s, antes) => {
+    const e = s.eventos[0];
+    if (!e || e === antes.eventos[0] || e.mascota !== mascota.id) return;
+    if (e.tipo === 'visita' || e.tipo === 'horario_libre') alEvento(e);
+  }), [mascota.id]);
 
   const enviar = async (e) => {
     e.preventDefault();
@@ -44,6 +65,8 @@ export default function AgendarVisita({ mascota }) {
     setEnviando(true);
     setError(null);
     setErrores({});
+    setAvisoVivo('');
+    useTiempoRealStore.getState().marcarPropio(claveEvento({ tipo: 'visita', mascota: mascota.id, fecha: diaActivo.fecha, hora }));
     try {
       const visita = await api.agendarVisita({ ...formulario, personas: Number(formulario.personas), mascota: mascota.id, fecha: diaActivo.fecha, hora });
       setLista(visita);
@@ -101,6 +124,12 @@ export default function AgendarVisita({ mascota }) {
         <div>
           <h2 id="visita-titulo">Conoce a {mascota.nombre} en persona</h2>
           <p>Elige el día y la hora. La visita dura unos 45 minutos y es gratis.</p>
+          {conectado && (
+            <small className="visita-vivo">
+              <span className="punto-vivo" aria-hidden="true"></span>
+              Horarios en tiempo real{personas > 1 ? ` · ${personas} personas conectadas ahora` : ''}
+            </small>
+          )}
         </div>
       </div>
 
@@ -139,6 +168,7 @@ export default function AgendarVisita({ mascota }) {
               </button>
             ))}
           </div>
+          {avisoVivo && <p className="visita-aviso-vivo" role="alert"><i className="fa-solid fa-bolt"></i> {avisoVivo}</p>}
           <ErrorCampo errores={errores} campo="hora" />
           <ErrorCampo errores={errores} campo="fecha" />
 

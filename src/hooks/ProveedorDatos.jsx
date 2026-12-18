@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ContextoDatos } from './contextoDatos.js';
 import { api } from '../servicios/api.js';
+import { useTiempoRealStore } from '../stores/tiempoReal.js';
 import { mascotas as mascotasLocales } from '../data/mascotas.js';
 import { testimonios as testimoniosLocales } from '../data/testimonios.js';
 
@@ -32,12 +33,14 @@ async function traer() {
 
 export default function ProveedorDatos({ children }) {
   const [datos, setDatos] = useState(inicial);
+  // Sube cuando la API avisa por WebSocket que cambiaron las mascotas
+  const version = useTiempoRealStore((s) => s.versionMascotas);
 
   useEffect(() => {
     let vigente = true;            // si el componente se desmonta antes, no se actualiza
     traer().then((nuevos) => vigente && setDatos(nuevos));
     return () => { vigente = false; };
-  }, []);
+  }, [version]);
 
   // Para el panel: después de editar algo, la web muestra los cambios al instante
   const recargar = useCallback(async () => setDatos(await traer()), []);
