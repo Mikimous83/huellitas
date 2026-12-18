@@ -28,3 +28,4 @@ coverage/
 .coverage
 htmlcov/
 .pytest_cache/
+docs/lighthouse/*.report.json
