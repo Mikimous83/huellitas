@@ -3,6 +3,10 @@
 :root{
   --color-primario: #ff7a59;          /* coral */
   --color-primario-oscuro: #e8603f;
+  /* Versiones con contraste AA (≥ 4.5:1) para texto y botones sobre fondos claros */
+  --color-primario-texto: #c2410c;    /* 5.2:1 sobre blanco, 4.7:1 sobre crema */
+  --color-primario-boton: #c84524;    /* texto blanco encima: 4.9:1 */
+  --color-primario-boton-hover: #a8401f;
   --color-secundario: #2d3a4a;        /* azul oscuro */
   --color-acento: #ffc857;            /* amarillo */
   --color-fondo: #fffaf5;             /* crema */

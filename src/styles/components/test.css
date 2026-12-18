@@ -45,7 +45,7 @@
   padding: 6px 16px;
   border-radius: 50px;
   background-color: #fff1ec;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
   font-weight: 600;
   font-size: 0.9rem;
 }
