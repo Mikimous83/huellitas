@@ -20,6 +20,8 @@ const DURACION_HUNDIRSE = 600;     // = duración de "hundirse" en hero.css
 function prepararFoto(ruta) {
   const imagen = new Image();
   imagen.src = archivo(ruta);
+  // decode() falta en navegadores viejos (y en jsdom): ahí basta con haber pedido la foto
+  if (typeof imagen.decode !== 'function') return Promise.resolve();
   return imagen.decode().catch(() => {});
 }
 

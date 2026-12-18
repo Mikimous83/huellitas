@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Reportes de pruebas
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/

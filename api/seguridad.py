@@ -47,10 +47,16 @@ def requiere_admin(authorization: str = Header(default="")) -> None:
 class Limitador:
     """Cuenta intentos por IP en una ventana de tiempo (en memoria)."""
 
+    creados: list["Limitador"] = []
+
     def __init__(self, maximo: int, segundos: int):
         self.maximo = maximo
         self.segundos = segundos
         self._intentos: dict[str, deque] = defaultdict(deque)
+        Limitador.creados.append(self)
+
+    def reiniciar(self) -> None:
+        self._intentos.clear()
 
     def revisar(self, req: Request, mensaje: str) -> None:
         ip = req.client.host if req.client else "?"

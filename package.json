@@ -9,6 +9,9 @@
     "api": "cd api && .venv\\Scripts\\python -m uvicorn main:app --reload --port 8000",
     "build": "vite build",
     "lint": "oxlint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
     "preview": "vite preview"
   },
   "dependencies": {
