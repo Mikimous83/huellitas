@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useCarrito } from '../../hooks/useCarrito.js';
-import { MAX_POR_PRODUCTO } from '../../hooks/contextoCarrito.js';
+import { MAX_POR_PRODUCTO } from '../../stores/carrito.js';
 import { rutaDe } from '../../config/rutas.js';
 import { sitio } from '../../config/sitio.js';
 import { archivo } from '../../utils/archivo.js';
