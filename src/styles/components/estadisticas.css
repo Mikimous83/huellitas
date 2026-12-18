@@ -1,0 +1,72 @@
+/* Números animados: se montan sobre la ola de la portada */
+
+.estadisticas{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: -110px;
+  position: relative;
+  z-index: 3;
+}
+
+.estadistica{
+  position: relative;
+  overflow: hidden;
+  padding: 35px 20px 30px;
+  border-radius: 22px;
+  text-align: center;
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra-fuerte);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+/* Franja de color arriba de cada tarjeta */
+.estadistica::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+}
+
+.estadistica:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 30px 55px rgba(45, 58, 74, 0.22);
+}
+
+.estadistica-icono{
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  color: var(--color-primario);
+  background: linear-gradient(135deg, #ffe7df, #fff3d1);
+  transition: transform 0.5s ease;
+}
+
+.estadistica:hover .estadistica-icono{
+  transform: rotate(12deg) scale(1.12);
+}
+
+.estadistica-numero{
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;                 /* número con degradado */
+}
+
+.estadistica-texto{
+  font-weight: 500;
+  color: var(--color-secundario);
+}

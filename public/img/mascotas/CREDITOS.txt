@@ -1,0 +1,35 @@
+Fotos de ejemplo de las 30 mascotas agregadas el 17/12/2026.
+Origen: Pexels (https://www.pexels.com), licencia libre: se pueden usar gratis en webs, sin atribución obligatoria.
+Son de EJEMPLO: reemplázalas por las fotos de tus rescatados reales desde el panel /admin.
+
+Archivo        Foto de Pexels
+canelita.jpg   https://www.pexels.com/photo/32949053/
+chispa.jpg     https://www.pexels.com/photo/39553434/
+pimienta.jpg   https://www.pexels.com/photo/16299046/
+copito.jpg     https://www.pexels.com/photo/36587699/
+lucas.jpg      https://www.pexels.com/photo/18030083/
+mostaza.jpg    https://www.pexels.com/photo/29199665/
+zeus.jpg       https://www.pexels.com/photo/35511893/
+miel.jpg       https://www.pexels.com/photo/13975382/
+thor.jpg       https://www.pexels.com/photo/980454/
+pancho.jpg     https://www.pexels.com/photo/30074125/
+galleta.jpg    https://www.pexels.com/photo/35445396/
+tito.jpg       https://www.pexels.com/photo/41489298/
+rambo.jpg      https://www.pexels.com/photo/3658120/
+don-ramon.jpg  https://www.pexels.com/photo/32743044/
+sol.jpg        https://www.pexels.com/photo/39537892/
+nieve.jpg      https://www.pexels.com/photo/20047090/
+dona-rosa.jpg  https://www.pexels.com/photo/12756122/
+chocolo.jpg    https://www.pexels.com/photo/32997232/
+mango.jpg      https://www.pexels.com/photo/29020872/
+domino.jpg     https://www.pexels.com/photo/29287985/
+pixel.jpg      https://www.pexels.com/photo/34719941/
+niebla.jpg     https://www.pexels.com/photo/6900232/
+tigrillo.jpg   https://www.pexels.com/photo/39338232/
+atun.jpg       https://www.pexels.com/photo/35765312/
+esmeralda.jpg  https://www.pexels.com/photo/40726788/
+oreo.jpg       https://www.pexels.com/photo/21047227/
+calabaza.jpg   https://www.pexels.com/photo/17457980/
+zanahoria.jpg  https://www.pexels.com/photo/31440204/
+mandarina.jpg  https://www.pexels.com/photo/31458656/
+sombra.jpg     https://www.pexels.com/photo/32119894/

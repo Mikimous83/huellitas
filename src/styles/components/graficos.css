@@ -1,0 +1,421 @@
+/* Sección "Nuestro impacto" (Casos de éxito):
+   gráfico de barras, gráfico de dona y barra de progreso.
+   Los arma js/components/Impacto.js con js/data/estadisticas.js */
+
+.impacto{
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+}
+
+.impacto-tarjeta{
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border-radius: 24px;
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra-fuerte);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+/* Misma franja de color que las tarjetas de estadísticas de Inicio */
+.impacto-tarjeta::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+}
+
+.impacto-tarjeta:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 30px 55px rgba(45, 58, 74, 0.2);
+}
+
+.impacto-cabecera{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.impacto-icono{
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  color: var(--color-primario);
+  background: linear-gradient(135deg, #ffe7df, #fff3d1);
+}
+
+.impacto-cabecera h3{
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.impacto-cabecera p{
+  font-size: 0.9rem;
+}
+
+.impacto-cabecera strong{
+  color: var(--color-primario);
+}
+
+/* La barra de progreso ocupa todo el ancho, abajo */
+.impacto-progreso{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(120deg, var(--color-secundario), #3b4a5e);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.progreso-cifra{
+  font-family: var(--fuente-titulos);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+.progreso-cifra small{
+  font-size: 1.6rem;
+}
+
+.progreso-cuerpo strong{
+  color: var(--color-blanco);
+}
+
+.progreso-cuerpo p{
+  margin-bottom: 14px;
+}
+
+.impacto-nota{
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ===================== Barra de progreso ===================== */
+
+.progreso{
+  height: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.progreso-relleno{
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+  transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progreso.visible .progreso-relleno{
+  width: var(--progreso);
+}
+
+/* ===================== Barras ===================== */
+
+.grafico-barras{
+  position: relative;
+  height: 330px;
+  padding-left: 38px;                 /* espacio para los números del eje */
+}
+
+/* Líneas guía horizontales con su valor a la izquierda */
+.grafico-lineas{
+  position: absolute;
+  inset: 0 0 28px 38px;               /* 28px abajo: los años */
+}
+
+.grafico-linea{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pos);
+  border-top: 1px dashed rgba(45, 58, 74, 0.12);
+}
+
+.grafico-linea small{
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -0.7em;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.grafico-columnas{
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2%;
+}
+
+.barra{
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Columna: arranca en 0 y crece hasta su alto, una tras otra */
+.barra-columna{
+  position: relative;
+  width: 100%;
+  max-width: 38px;
+  height: 0;
+  margin-bottom: 8px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #ffc2ad, #ffa184);
+  transition:
+    height 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.08s),
+    filter var(--transicion);
+}
+
+/* --alto va de 0 a 1 (lo pone GraficoBarras.js).
+   Se descuentan los 28px de la etiqueta del año */
+.grafico-barras.visible .barra-columna{
+  height: calc((100% - 28px) * var(--alto));
+}
+
+/* El último año resalta */
+.barra-destacada .barra-columna{
+  background: linear-gradient(180deg, var(--color-acento), var(--color-primario));
+  box-shadow: 0 10px 22px rgba(255, 122, 89, 0.4);
+}
+
+.barra-valor{
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-blanco);
+  background-color: var(--color-secundario);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+
+/* Al pasar el mouse se ve el número exacto; el del último año, siempre */
+.barra:hover .barra-valor,
+.grafico-barras.visible .barra-destacada .barra-valor{
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.grafico-barras.visible .barra-destacada .barra-valor{
+  background-color: var(--color-primario);
+  transition-delay: 1.2s;
+}
+
+.barra:hover .barra-columna{
+  filter: brightness(1.08) saturate(1.2);
+}
+
+.barra-etiqueta{
+  height: 20px;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+/* ===================== Dona ===================== */
+
+.grafico-dona{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.dona{
+  position: relative;
+  width: min(210px, 100%);
+  aspect-ratio: 1;
+}
+
+.dona svg{
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dona-fondo{
+  fill: none;
+  stroke: #f3ece6;
+  stroke-width: 5;
+}
+
+/* Cada trozo empieza con largo 0 y se "dibuja" hasta su porcentaje */
+.dona-trozo{
+  fill: none;
+  stroke-width: 5;
+  stroke-dasharray: 0 100;
+  transition:
+    stroke-dasharray 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i) * 0.5s),
+    stroke-width 0.25s ease;
+}
+
+.grafico-dona.visible .dona-trozo{
+  /* -0.6: pequeña separación blanca entre trozos */
+  stroke-dasharray: calc(var(--largo) - 0.6) calc(100.6 - var(--largo));
+}
+
+.dona-trozo:hover{
+  stroke-width: 6.5;
+}
+
+.dona-centro{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dona-centro strong{
+  font-family: var(--fuente-titulos);
+  font-size: 2.3rem;
+  line-height: 1.1;
+  color: var(--color-secundario);
+}
+
+.dona-centro small{
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.dona-leyenda{
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dona-leyenda-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--color-fondo);
+  transition: transform var(--transicion);
+}
+
+.dona-leyenda-item:hover{
+  transform: translateX(5px);
+}
+
+.dona-leyenda-icono{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-blanco);
+  background-color: var(--color);
+}
+
+.dona-leyenda-texto{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.dona-leyenda-texto strong{
+  color: var(--color-secundario);
+}
+
+.dona-leyenda-texto small{
+  font-size: 0.8rem;
+}
+
+.dona-leyenda-porcentaje{
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  color: var(--color-secundario);
+}
+
+/* ===================== Enlace desde Inicio ===================== */
+
+.estadisticas-enlace{
+  margin-top: 30px;
+  text-align: center;
+}
+
+.estadisticas-enlace a{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+.estadisticas-enlace a i{
+  transition: translate var(--transicion);
+}
+
+.estadisticas-enlace a:hover i{
+  translate: 5px 0;
+}
+
+/* ===================== Pantallas más pequeñas ===================== */
+
+@media (max-width: 900px){
+  .impacto{
+    grid-template-columns: 1fr;
+  }
+
+  .impacto-progreso{
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px){
+  .impacto-tarjeta{
+    padding: 24px 18px;
+  }
+
+  .grafico-barras{
+    height: 230px;
+  }
+
+  .barra-etiqueta{
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .barra-columna,
+  .dona-trozo,
+  .progreso-relleno{
+    transition: none;
+  }
+}

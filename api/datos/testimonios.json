@@ -1,0 +1,56 @@
+[
+  {
+    "id": "max",
+    "estrellas": 5,
+    "persona": "María González",
+    "mascota": "Max",
+    "especie": "perro",
+    "foto": "img/testimonios/max.jpg",
+    "texto": "Adoptar a Max fue la mejor decisión de nuestra vida. Llegó tímido y hoy es el alma de la casa."
+  },
+  {
+    "id": "pelusa",
+    "estrellas": 5,
+    "persona": "Carlos Ramírez",
+    "mascota": "Pelusa",
+    "especie": "gato",
+    "foto": "img/testimonios/pelusa.jpg",
+    "texto": "El proceso fue rápido y muy humano. Nos acompañaron en cada paso, incluso después de la adopción."
+  },
+  {
+    "id": "bruno",
+    "estrellas": 5,
+    "persona": "Ana Torres",
+    "mascota": "Bruno",
+    "especie": "perro",
+    "foto": "img/testimonios/bruno.jpg",
+    "texto": "Bruno tenía 7 años cuando lo adoptamos. Nos demostró que nunca es tarde para empezar de nuevo."
+  },
+  {
+    "id": "mia",
+    "estrellas": 5,
+    "persona": "Luis Fernández",
+    "mascota": "Mía",
+    "especie": "perro",
+    "foto": "img/testimonios/mia.jpg",
+    "texto": "Mis hijos aprendieron lo que es la responsabilidad y el amor incondicional gracias a Mía."
+  },
+  {
+    "id": "tigre",
+    "estrellas": 5,
+    "persona": "Rosa Quispe",
+    "mascota": "Tigre",
+    "especie": "gato",
+    "foto": "img/testimonios/tigre.jpg",
+    "texto": "Pensé que un gato sería distante, pero Tigre me espera en la puerta todos los días."
+  },
+  {
+    "id": "lola",
+    "estrellas": 5,
+    "persona": "Jorge Medina",
+    "mascota": "Lola",
+    "especie": "perro",
+    "foto": "img/testimonios/lola.jpg",
+    "texto": "Lola llegó con miedo a todo. Hoy corre feliz por la playa con nosotros cada domingo."
+  }
+]

@@ -1,0 +1,27 @@
+/* Colores y medidas de todo el sitio.
+   Cambia un valor aquí y se actualiza en todas partes. */
+:root{
+  --color-primario: #ff7a59;          /* coral */
+  --color-primario-oscuro: #e8603f;
+  --color-secundario: #2d3a4a;        /* azul oscuro */
+  --color-acento: #ffc857;            /* amarillo */
+  --color-fondo: #fffaf5;             /* crema */
+  --color-texto: #555f6d;
+  --color-blanco: #ffffff;
+
+  --fuente: 'Poppins', Verdana, sans-serif;
+  --fuente-titulos: 'Fredoka', 'Poppins', sans-serif;   /* redondeada, con personalidad */
+
+  /* Foto de fondo de las secciones finales ("¿Listo para adoptar?", etc.).
+     Para cambiarla, reemplaza public/img/hero.jpg por otra foto horizontal. */
+  --imagen-hero: url("/img/hero.jpg");
+
+  --alto-menu: 80px;
+
+  --radio: 18px;
+  --sombra: 0 10px 30px rgba(45, 58, 74, 0.08);
+  --sombra-fuerte: 0 20px 45px rgba(45, 58, 74, 0.18);
+  --transicion: 0.3s ease;
+
+  --ancho-maximo: 1200px;
+}

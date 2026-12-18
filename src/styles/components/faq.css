@@ -1,0 +1,101 @@
+/* Preguntas frecuentes con <details>: se abren y cierran sin JavaScript */
+
+.faq{
+  max-width: 720px;                   /* más angosto: líneas de texto más cómodas de leer */
+  margin: 0 auto;
+}
+
+.faq details{
+  margin-bottom: 16px;
+  border-radius: var(--radio);
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  border-left: 5px solid transparent;
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion), background-color var(--transicion);
+}
+
+/* Hover: se desliza a la derecha y aparece la franja coral */
+.faq details:hover{
+  transform: translateX(8px);
+  border-left-color: var(--color-primario);
+  background-color: #fff6f2;          /* fondo coral muy suave */
+  box-shadow: 0 15px 35px rgba(255, 122, 89, 0.18);
+}
+
+/* El texto de la pregunta también cambia de color */
+.faq details:hover summary{
+  color: var(--color-primario);
+}
+
+.faq summary{
+  transition: color var(--transicion);
+}
+
+/* Pregunta abierta: franja y fondo destacados */
+.faq details[open]{
+  border-left-color: var(--color-primario);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.faq summary{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  cursor: pointer;
+  list-style: none;                   /* quita la flechita por defecto */
+}
+
+.faq summary::-webkit-details-marker{
+  display: none;
+}
+
+/* Botón + grande que gira y se convierte en × al abrir */
+.faq summary::after{
+  content: "+";
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffeee8;
+  color: var(--color-primario);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq details:hover summary::after{
+  transform: scale(1.1);
+}
+
+.faq details[open] summary::after{
+  transform: rotate(135deg);          /* + girado = × (con un giro con rebote) */
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  box-shadow: 0 8px 18px rgba(255, 122, 89, 0.45);
+}
+
+/* La respuesta aparece deslizándose */
+.faq details p{
+  margin: 0;
+  padding: 4px 26px 32px;             /* más aire abajo para que no quede pegado al borde */
+  line-height: 1.8;
+}
+
+.faq details[open] p{
+  animation: desplegar 0.4s ease;
+}
+
+@keyframes desplegar{
+  from{ opacity: 0; transform: translateY(-10px); }
+  to  { opacity: 1; transform: translateY(0); }
+}

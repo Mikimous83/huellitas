@@ -1,0 +1,59 @@
+/* Estilos generales */
+
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+  margin: 0;
+  /* Pie de página siempre abajo, aunque la página sea corta */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  line-height: 1.7;
+  background-color: var(--color-fondo);
+  /* Huellitas muy suaves de fondo en todo el sitio (marca) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 40 40'%3E%3Cg fill='%23ff7a59' fill-opacity='0.05' transform='rotate(-20 20 20)'%3E%3Cellipse cx='20' cy='25' rx='6' ry='5'/%3E%3Ccircle cx='13' cy='17.5' r='2.5'/%3E%3Ccircle cx='17.5' cy='13' r='2.5'/%3E%3Ccircle cx='22.5' cy='13' r='2.5'/%3E%3Ccircle cx='27' cy='17.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* React dibuja todo dentro de <div id="root">: también es columna */
+#root{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Lo que sobresale a los lados (la mascota que sale de su tarjeta, las cintas
+     inclinadas) no crea scroll horizontal. Va aquí y no en <body>: en body el
+     navegador lo pasa a toda la ventana. "clip" y no "hidden": hidden rompería
+     el menú pegado arriba (position: sticky). */
+  overflow-x: clip;
+}
+
+/* El contenido ocupa todo el espacio sobrante y empuja el pie hacia abajo */
+main{
+  flex: 1;
+}
+
+h1, h2, h3{
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--color-secundario);
+  line-height: 1.15;
+  margin-top: 0;
+}
+
+img{
+  max-width: 100%;
+  display: block;
+}
+
+a{
+  color: var(--color-primario);
+}

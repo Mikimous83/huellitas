@@ -1,0 +1,25 @@
+/* Franja de color que invita a adoptar */
+
+.llamado-accion{
+  padding: 60px 40px;
+  border-radius: 30px;
+  text-align: center;
+  color: var(--color-blanco);
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-acento) 100%);
+  box-shadow: 0 25px 50px rgba(255, 122, 89, 0.3);
+}
+
+.llamado-accion h2{
+  color: var(--color-blanco);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.llamado-accion p{
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+
+.llamado-accion .boton{
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+}

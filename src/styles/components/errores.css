@@ -1,0 +1,170 @@
+/* Avisos de error: caja con reintento, mensaje bajo un campo,
+   franja de "sin conexión" y pantalla de rescate. */
+
+.aviso-error{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 640px;
+  margin: 30px auto;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background-color: #fff4f1;
+  border: 1.5px solid #ffd2c6;
+  color: var(--color-secundario);
+}
+
+.aviso-error p{
+  margin: 0;
+  font-weight: 500;
+}
+
+.aviso-error small{
+  opacity: 0.7;
+}
+
+.aviso-error > div{
+  flex: 1;
+}
+
+.aviso-error .boton{
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.aviso-error-icono{
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-content: center;
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+  font-size: 1.2rem;
+  box-shadow: 0 6px 14px rgba(255, 122, 89, 0.18);
+}
+
+.aviso-error.compacto{
+  margin: 0 0 16px;
+  max-width: none;
+  padding: 12px 16px;
+}
+
+.aviso-error.compacto .aviso-error-icono{
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+}
+
+/* Campo rechazado por la API */
+.campo-error{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c0392b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+[aria-invalid="true"]{
+  border-color: #e57368 !important;
+  background-color: #fff7f6 !important;
+}
+
+/* Sin internet */
+.aviso-conexion{
+  position: fixed;
+  z-index: 300;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 40px);
+  padding: 12px 22px;
+  border-radius: 50px;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: var(--sombra-fuerte);
+  animation: aparecer-menu 0.3s ease;
+}
+
+.aviso-conexion i{
+  color: var(--color-acento);
+}
+
+/* Pantalla cuando una página se rompe */
+.error-pantalla{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.error-pantalla-icono{
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  font-size: 2.4rem;
+  rotate: -15deg;
+  box-shadow: 0 18px 35px rgba(255, 122, 89, 0.35);
+}
+
+.error-pantalla p{
+  max-width: 460px;
+  margin: 0 0 18px;
+}
+
+.error-pantalla-botones{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.error-pantalla-botones .boton{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Esqueleto mientras carga */
+.cargando-tarjetas{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.cargando-tarjetas span{
+  height: 260px;
+  border-radius: var(--radio);
+  background: linear-gradient(100deg, #f3ece5 40%, #fbf7f3 50%, #f3ece5 60%) 0 0 / 200% 100%;
+  animation: brillar-esqueleto 1.4s linear infinite;
+}
+
+@keyframes brillar-esqueleto{
+  to{ background-position: -200% 0; }
+}
+
+@media (max-width: 560px){
+  .aviso-error{
+    flex-wrap: wrap;
+  }
+
+  .aviso-error .boton{
+    width: 100%;
+    justify-content: center;
+  }
+}

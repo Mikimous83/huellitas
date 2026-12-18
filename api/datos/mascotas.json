@@ -1,0 +1,1608 @@
+[
+  {
+    "id": "luna",
+    "nombre": "Luna",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "2 años",
+    "tamano": "Mediano",
+    "raza": "Beagle mestiza",
+    "peso": 12,
+    "pelaje": "corto",
+    "descripcion": "Juguetona y muy cariñosa. Le encanta correr en el parque.",
+    "imagen": "img/mascotas/luna.jpg",
+    "recorte": "img/mascotas/recortes/luna.webp",
+    "fondo": "img/mascotas/fondos/luna.jpg",
+    "personalidad": {
+      "energia": 5,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Correr en el parque",
+      "Pelotas",
+      "Paseos largos"
+    ],
+    "historia": "Luna llegó al refugio después de que la encontraran corriendo sola por una avenida. Desde el primer día se ganó a todos con su sonrisa: mueve la cola con todo el cuerpo y siempre trae una pelota para que se la lances. Busca una familia activa que la saque a pasear y juegue con ella.",
+    "notas": "Tira un poco de la correa: necesita paseos largos y algo de entrenamiento.",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "michi",
+    "nombre": "Michi",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "1 año",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 4,
+    "pelaje": "corto",
+    "descripcion": "Curioso y tranquilo. Ideal para departamento.",
+    "imagen": "img/mascotas/michi.jpg",
+    "recorte": "img/mascotas/recortes/michi.webp",
+    "fondo": "img/mascotas/fondos/michi.jpg",
+    "portada": {
+      "escala": 1.3,
+      "origen": "8%"
+    },
+    "personalidad": {
+      "energia": 2,
+      "carino": 3,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Mirar por la ventana",
+      "Cajas de cartón",
+      "Siestas al sol"
+    ],
+    "historia": "Michi fue rescatado de un techo cuando era muy pequeño. Es un explorador silencioso: revisa cada rincón de la casa y luego se acomoda cerca de ti sin hacer ruido. Perfecto para quien vive en departamento y busca una compañía tranquila.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "rocky",
+    "nombre": "Rocky",
+    "especie": "perro",
+    "estado": "reservado",
+    "sexo": "Macho",
+    "edad": "4 años",
+    "tamano": "Grande",
+    "raza": "Mestizo",
+    "peso": 28,
+    "pelaje": "largo",
+    "descripcion": "Leal y protector. Se lleva muy bien con niños.",
+    "imagen": "img/mascotas/rocky.jpg",
+    "recorte": "img/mascotas/recortes/rocky.webp",
+    "fondo": "img/mascotas/fondos/rocky.jpg",
+    "personalidad": {
+      "energia": 3,
+      "carino": 4,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Cuidar la casa",
+      "Jugar con niños",
+      "Huesos de cuero"
+    ],
+    "historia": "Rocky vivió años cuidando un terreno vacío hasta que lo rescataron. Es grande, pero un pan de dios: se echa junto a los niños y los vigila mientras juegan. Ya tiene una familia en proceso, aunque puedes unirte a su lista de espera.",
+    "notas": "Prefiere una casa con patio o paseos diarios largos.",
+    "modalidad": "adopcion"
+  },
+  {
+    "id": "nala",
+    "nombre": "Nala",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "tamano": "Pequeño",
+    "raza": "Mestiza atigrada",
+    "peso": 3.5,
+    "pelaje": "corto",
+    "descripcion": "Dulce y dormilona. Busca un regazo para descansar.",
+    "imagen": "img/mascotas/nala.jpg",
+    "recorte": "img/mascotas/recortes/nala.webp",
+    "fondo": "img/mascotas/fondos/nala.jpg",
+    "personalidad": {
+      "energia": 1,
+      "carino": 5,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Regazos calientitos",
+      "Mantas suaves",
+      "Ronronear"
+    ],
+    "historia": "Nala pasó su primera etapa en una casa donde ya no podían cuidarla. Es la reina de las siestas: busca el regazo más cómodo y se queda ahí ronroneando por horas. Ideal para personas tranquilas que pasan tiempo en casa.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "toby",
+    "nombre": "Toby",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "6 meses",
+    "tamano": "Pequeño",
+    "raza": "Pug mestizo",
+    "peso": 7,
+    "pelaje": "corto",
+    "descripcion": "Un cachorro lleno de energía con ganas de aprender.",
+    "imagen": "img/mascotas/toby.jpg",
+    "recorte": "img/mascotas/recortes/toby.webp",
+    "fondo": "img/mascotas/fondos/toby.jpg",
+    "personalidad": {
+      "energia": 5,
+      "carino": 4,
+      "independencia": 1
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Morder juguetes",
+      "Aprender trucos",
+      "Premios"
+    ],
+    "historia": "Toby nació en el refugio junto a sus cuatro hermanos, que ya encontraron hogar. Es un torbellino de energía y aprende rapidísimo: ya sabe sentarse y dar la pata. Busca una familia con paciencia para enseñarle y mucho tiempo para jugar.",
+    "notas": "Todavía está aprendiendo a hacer sus necesidades fuera de casa.",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "simba",
+    "nombre": "Simba",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "2 años",
+    "tamano": "Mediano",
+    "raza": "Mestizo",
+    "peso": 4.5,
+    "pelaje": "corto",
+    "descripcion": "Independiente pero muy mimoso cuando te conoce.",
+    "imagen": "img/mascotas/simba.jpg",
+    "recorte": "img/mascotas/recortes/simba.webp",
+    "fondo": "img/mascotas/fondos/simba.jpg",
+    "personalidad": {
+      "energia": 3,
+      "carino": 3,
+      "independencia": 5
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": null,
+      "perros": false,
+      "gatos": true
+    },
+    "gustos": [
+      "Cazar plumitas",
+      "Lugares altos",
+      "Su rascador"
+    ],
+    "historia": "Simba vivía en un mercado, donde aprendió a cuidarse solo. Al principio te mirará desde lejos, pero cuando confía en ti se convierte en tu sombra y te saluda con cabezazos. Perfecto para quien trabaja fuera y respeta su espacio.",
+    "notas": "Necesita unos días para tomar confianza con personas nuevas.",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "kira",
+    "nombre": "Kira",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "5 años",
+    "tamano": "Mediano",
+    "raza": "Bulldog francés mestiza",
+    "peso": 11,
+    "pelaje": "corto",
+    "descripcion": "Tranquila y obediente. La compañera perfecta.",
+    "imagen": "img/mascotas/kira.jpg",
+    "recorte": "img/mascotas/recortes/kira.webp",
+    "fondo": "img/mascotas/fondos/kira.jpg",
+    "personalidad": {
+      "energia": 2,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Paseos tranquilos",
+      "Su camita",
+      "Que le rasquen la panza"
+    ],
+    "historia": "Kira llegó al refugio cuando su familia se mudó al extranjero. Ya conoce la vida en casa: camina con correa, avisa cuando quiere salir y se lleva bien con todos. Una compañera serena, ideal para un primer perro.",
+    "notas": "Por su hocico corto, mejor pasearla en horas frescas.",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "coco",
+    "nombre": "Coco",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "1 año",
+    "tamano": "Pequeño",
+    "raza": "Yorkshire mestiza",
+    "peso": 4,
+    "pelaje": "largo",
+    "descripcion": "Sociable y alegre. Le encanta jugar con otros perros.",
+    "imagen": "img/mascotas/coco.jpg",
+    "recorte": "img/mascotas/recortes/coco.webp",
+    "fondo": "img/mascotas/fondos/coco.jpg",
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": false
+    },
+    "gustos": [
+      "Jugar con otros perros",
+      "Peluches",
+      "Recibir visitas"
+    ],
+    "historia": "Coco fue rescatada de la calle junto a otros dos perritos que la seguían a todas partes. Es pura alegría: recibe a todos con saltos y le encanta tener compañeros de juego. Sería feliz en una casa con otro perro o con niños.",
+    "notas": "Su pelaje necesita cepillado dos veces por semana.",
+    "modalidad": "adopcion",
+    "estado": "disponible"
+  },
+  {
+    "id": "canelita",
+    "nombre": "Canelita",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "4 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 5,
+    "pelaje": "corto",
+    "descripcion": "Cachorrita dulce y curiosa que se duerme en cualquier regazo.",
+    "imagen": "img/mascotas/canelita.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 5,
+      "carino": 5,
+      "independencia": 1
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Morder juguetes",
+      "Siestas en el regazo",
+      "Perseguir hojas"
+    ],
+    "historia": "Canelita fue encontrada con sus hermanos en una caja frente a un mercado de Comas. Es la más valiente de la camada: explora todo y luego busca a alguien para acurrucarse. Ya aprende a hacer sus necesidades en el periódico.",
+    "notas": "Por su edad aún le faltan refuerzos de vacunas; te acompañamos con el calendario.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "chispa",
+    "nombre": "Chispa",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "tamano": "Pequeño",
+    "raza": "Pinscher mestiza",
+    "peso": 4.5,
+    "pelaje": "corto",
+    "descripcion": "Pequeña, valiente y muy leal. Ideal para departamento.",
+    "imagen": "img/mascotas/chispa.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 4,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": false,
+      "gatos": null
+    },
+    "gustos": [
+      "Mantitas",
+      "Paseos cortos",
+      "Ladrar al timbre"
+    ],
+    "historia": "Chispa vivía en una azotea en San Juan de Lurigancho hasta que sus dueños se mudaron y la dejaron. A pesar de todo confía en las personas y se pega a quien la cuida. Le encanta dormir tapadita.",
+    "notas": "Prefiere ser la única perrita de la casa.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "pimienta",
+    "nombre": "Pimienta",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "5 meses",
+    "tamano": "Mediano",
+    "raza": "Mestiza",
+    "peso": 7,
+    "pelaje": "corto",
+    "descripcion": "Tranquila para ser cachorra, juguetona y muy sociable.",
+    "imagen": "img/mascotas/pimienta.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Jugar con otros perros",
+      "Huesitos de carnaza",
+      "Rascaditas en la panza"
+    ],
+    "historia": "Pimienta llegó con una patita lastimada después de un atropello. Hoy corre como si nada y juega con todos en el refugio, incluso con los gatos. Será de tamaño mediano.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "copito",
+    "nombre": "Copito",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "4 años",
+    "tamano": "Pequeño",
+    "raza": "Terrier mestizo",
+    "peso": 8,
+    "pelaje": "largo",
+    "descripcion": "Alegre e incansable. Siempre lleva una pelota en la boca.",
+    "imagen": "img/mascotas/copito.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 4,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Pelotas de tenis",
+      "Correr en el pasto",
+      "Premios de pollo"
+    ],
+    "historia": "Copito fue rescatado durante una campaña de esterilización en Villa El Salvador. Es puro corazón y energía: si le lanzas la pelota diez veces, te la traerá once. Necesita una familia que disfrute salir a pasear.",
+    "notas": "Necesita corte de pelo cada dos o tres meses.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "lucas",
+    "nombre": "Lucas",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "2 años",
+    "tamano": "Mediano",
+    "raza": "Mestizo",
+    "peso": 14,
+    "pelaje": "corto",
+    "descripcion": "Amable con todos: niños, perros y hasta gatos.",
+    "imagen": "img/mascotas/lucas.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 5,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Paseos al atardecer",
+      "Que le hablen",
+      "Su arnés rojo"
+    ],
+    "historia": "Lucas apareció una mañana en la puerta del refugio, con su arnés rojo y sin placa. Nadie lo buscó. Es tan educado que camina a tu lado sin tirar y saluda a todos moviendo la cola.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "mostaza",
+    "nombre": "Mostaza",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "tamano": "Mediano",
+    "raza": "Mestiza",
+    "peso": 15,
+    "pelaje": "corto",
+    "descripcion": "La sonrisa más grande del refugio. Cariñosa y juguetona.",
+    "imagen": "img/mascotas/mostaza.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Sonreír para la foto",
+      "Correr en la playa",
+      "Jugar al tira y afloja"
+    ],
+    "historia": "Mostaza fue rescatada de una obra en construcción en Chorrillos, donde los obreros la alimentaban. Cuando terminó la obra se quedó sola. Ama a las personas y sonríe con toda la cara.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "zeus",
+    "nombre": "Zeus",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "5 años",
+    "tamano": "Grande",
+    "raza": "Mestizo",
+    "peso": 26,
+    "pelaje": "corto",
+    "descripcion": "Grandote, noble y protector. Un guardián de corazón blando.",
+    "imagen": "img/mascotas/zeus.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": false,
+      "gatos": false
+    },
+    "gustos": [
+      "Vigilar la casa",
+      "Caminatas largas",
+      "Su cama grande"
+    ],
+    "historia": "Zeus cuidó por años un taller mecánico en Ate hasta que el taller cerró. Es tranquilo dentro de casa y muy atento afuera. Con su familia es un oso de peluche.",
+    "notas": "Necesita casa con espacio y ser el único animal.",
+    "modalidad": "adopcion",
+    "estado": "reservado",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "miel",
+    "nombre": "Miel",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "1 año",
+    "tamano": "Mediano",
+    "raza": "Mestiza",
+    "peso": 13,
+    "pelaje": "largo",
+    "descripcion": "Peluda, dulce y con unas orejas que enamoran.",
+    "imagen": "img/mascotas/miel.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Que la cepillen",
+      "Juguetes que suenan",
+      "Dormir cerca de la gente"
+    ],
+    "historia": "Miel fue entregada al refugio por una familia que ya no podía tenerla. Extraña la compañía, así que se pega a quien esté cerca. Se lleva bien con todo el mundo.",
+    "notas": "Su pelo largo necesita cepillado dos veces por semana.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "thor",
+    "nombre": "Thor",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "6 años",
+    "tamano": "Grande",
+    "raza": "Pastor alemán mestizo",
+    "peso": 30,
+    "pelaje": "largo",
+    "descripcion": "Inteligente, obediente y muy tranquilo para su tamaño.",
+    "imagen": "img/mascotas/thor.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 4,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Echarse al sol",
+      "Aprender trucos",
+      "Paseos por el parque"
+    ],
+    "historia": "Thor sabe sentarse, dar la pata y esperar su comida sin moverse. Alguien le enseñó mucho, pero lo encontramos amarrado a un poste en Los Olivos. Merece una familia que lo valore.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "pancho",
+    "nombre": "Pancho",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "3 meses",
+    "tamano": "Mediano",
+    "raza": "Mestizo",
+    "peso": 4,
+    "pelaje": "corto",
+    "descripcion": "Cachorro travieso y lleno de energía. Será mediano.",
+    "imagen": "img/mascotas/pancho.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 5,
+      "carino": 4,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Morder zapatillas",
+      "Correr detrás de ti",
+      "Leche para cachorros"
+    ],
+    "historia": "Pancho nació en el refugio: su mamá llegó embarazada y ya fue adoptada. Es el payaso del grupo y siempre está buscando algo que morder. Necesita una familia con paciencia y muchos juguetes.",
+    "notas": "Aún no está esterilizado por su edad; se incluye la cita cuando tenga 6 meses.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "galleta",
+    "nombre": "Galleta",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "3 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 3,
+    "pelaje": "corto",
+    "descripcion": "Cachorrita curiosa y cariñosa. Será de tamaño pequeño.",
+    "imagen": "img/mascotas/galleta.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Explorar el jardín",
+      "Mimos",
+      "Pelotitas pequeñas"
+    ],
+    "historia": "Galleta y su hermano Tito fueron rescatados de un terreno baldío en Puente Piedra. Es exploradora y muy dulce: termina cada aventura pidiendo brazos.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "tito",
+    "nombre": "Tito",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "3 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 3.2,
+    "pelaje": "corto",
+    "descripcion": "Hermano de Galleta. Juguetón, glotón y muy tierno.",
+    "imagen": "img/mascotas/tito.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 4,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Su hermana Galleta",
+      "Dormir en la cama",
+      "Mordedores"
+    ],
+    "historia": "Tito es el más comelón de la camada y el primero en llegar cuando suena el plato. Es un poco más tímido que su hermana, pero en cuanto te conoce no se separa de ti.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "rambo",
+    "nombre": "Rambo",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "4 años",
+    "tamano": "Pequeño",
+    "raza": "Boston terrier mestizo",
+    "peso": 9,
+    "pelaje": "corto",
+    "descripcion": "Pequeño, cómico y muy mimoso. Ronca como un león.",
+    "imagen": "img/mascotas/rambo.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Ronquidos en el sofá",
+      "Paseos cortos",
+      "Que lo carguen"
+    ],
+    "historia": "Rambo fue rescatado de un criadero informal en el Cercado. Pese a su nombre, es el perro más pacífico del refugio: su plan perfecto es una siesta junto a ti.",
+    "notas": "Por su hocico corto no debe hacer ejercicio fuerte con calor.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "don-ramon",
+    "nombre": "Don Ramón",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "11 años",
+    "tamano": "Mediano",
+    "raza": "Mestizo",
+    "peso": 16,
+    "pelaje": "corto",
+    "descripcion": "Un abuelito sabio y tranquilo que solo pide cariño.",
+    "imagen": "img/mascotas/don-ramon.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 1,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Su manta",
+      "Comida blandita",
+      "Que le hablen bajito"
+    ],
+    "historia": "Don Ramón vivió toda su vida en la calle cerca de un paradero en Surquillo, cuidado por los vecinos. Hoy tiene artrosis y toma medicamentos diarios. En el refugio lo cuidamos para siempre.",
+    "notas": "Toma medicina para las articulaciones todos los días.",
+    "modalidad": "apadrinamiento",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "sol",
+    "nombre": "Sol",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "2 años",
+    "tamano": "Grande",
+    "raza": "Golden retriever mestiza",
+    "peso": 24,
+    "pelaje": "largo",
+    "descripcion": "Pura alegría. Perfecta para una familia activa con niños.",
+    "imagen": "img/mascotas/sol.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 5,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Nadar",
+      "Traer palitos",
+      "Jugar con niños"
+    ],
+    "historia": "Sol fue entregada por un criador que ya no la quería porque no tuvo crías. Es tan feliz que contagia: corre, juega y luego se tira a tus pies a que la acaricies.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "reservado",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "nieve",
+    "nombre": "Nieve",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "tamano": "Mediano",
+    "raza": "Mestiza",
+    "peso": 12,
+    "pelaje": "corto",
+    "descripcion": "Feliz, sociable y siempre lista para salir a pasear.",
+    "imagen": "img/mascotas/nieve.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": null
+    },
+    "gustos": [
+      "Correr",
+      "Que la abracen",
+      "Paseos en grupo"
+    ],
+    "historia": "Nieve pasó dos años amarrada con una cadena en un patio. Cuando la rescataron no sabía caminar con correa; hoy pasea feliz y no deja de mover la cola.",
+    "notas": "Está aprendiendo a quedarse sola en casa: mejor una familia que no salga todo el día.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "dona-rosa",
+    "nombre": "Doña Rosa",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "10 años",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 7,
+    "pelaje": "corto",
+    "descripcion": "Abuelita dulce que busca padrinos para sus cuidados.",
+    "imagen": "img/mascotas/dona-rosa.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 1,
+      "carino": 5,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Siestas largas",
+      "Que la carguen",
+      "Comida tibia"
+    ],
+    "historia": "Doña Rosa llegó al refugio cuando su dueña falleció. Tiene un problema del corazón controlado con medicina y vive feliz en el refugio, donde todos la consienten.",
+    "notas": "Tiene un soplo al corazón controlado con medicación.",
+    "modalidad": "apadrinamiento",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "chocolo",
+    "nombre": "Chocolo",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "12 años",
+    "tamano": "Grande",
+    "raza": "Labrador mestizo",
+    "peso": 28,
+    "pelaje": "corto",
+    "descripcion": "Labrador senior, noble y tranquilo. Ideal para casa calmada.",
+    "imagen": "img/mascotas/chocolo.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 2,
+      "carino": 5,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Su pelota vieja",
+      "Caminatas lentas",
+      "Que le rasquen las orejas"
+    ],
+    "historia": "Chocolo fue abandonado en la puerta de una veterinaria cuando le salieron canas. Sigue siendo el perro más bueno del mundo: tranquilo, obediente y agradecido por cada caricia.",
+    "notas": "Controles veterinarios cada 6 meses por su edad.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "mango",
+    "nombre": "Mango",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "2 años",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 5,
+    "pelaje": "corto",
+    "descripcion": "Gato naranja sociable y conversador. Te saluda al llegar.",
+    "imagen": "img/mascotas/mango.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 5,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Ventanas soleadas",
+      "Rascadores",
+      "Atún"
+    ],
+    "historia": "Mango vivía en un mercado de Lince, donde los vendedores le daban de comer. Es un gato de gente: maúlla para contarte su día y duerme a tus pies.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "domino",
+    "nombre": "Dominó",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "3 años",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 4.8,
+    "pelaje": "corto",
+    "descripcion": "Elegante y tranquilo. Perfecto para departamento.",
+    "imagen": "img/mascotas/domino.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 2,
+      "carino": 3,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Cajas de cartón",
+      "Mirar pájaros",
+      "Mantas suaves"
+    ],
+    "historia": "Dominó fue rescatado de un techo en Breña después de varios días maullando. Es independiente pero cariñoso a su manera: se sienta cerca y ronronea cuando lo acaricias.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "pixel",
+    "nombre": "Pixel",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "3 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 1.2,
+    "pelaje": "corto",
+    "descripcion": "Gatito juguetón y curioso, siempre en movimiento.",
+    "imagen": "img/mascotas/pixel.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 5,
+      "carino": 4,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Perseguir cordones",
+      "Escalar cortinas",
+      "Siestas cortas"
+    ],
+    "historia": "Pixel fue encontrado solito debajo de un auto en San Borja. Es un torbellino: juega, corre y de pronto se queda dormido en cualquier lugar.",
+    "notas": "Ideal adoptarlo con otro gatito joven para que juegue.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "niebla",
+    "nombre": "Niebla",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "2 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 0.9,
+    "pelaje": "largo",
+    "descripcion": "Gatita gris de pelo suave que ronronea apenas la tocas.",
+    "imagen": "img/mascotas/niebla.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 5,
+      "independencia": 1
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Que la carguen",
+      "Ronronear",
+      "Leche de gatito"
+    ],
+    "historia": "Niebla fue rescatada con apenas tres semanas y criada con biberón por una voluntaria. Por eso ama a las personas y busca brazos todo el tiempo.",
+    "notas": "Se entrega con su calendario de vacunas iniciado.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "tigrillo",
+    "nombre": "Tigrillo",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "4 años",
+    "tamano": "Pequeño",
+    "raza": "Atigrado mestizo",
+    "peso": 5.5,
+    "pelaje": "corto",
+    "descripcion": "Atigrado independiente que se gana tu confianza poco a poco.",
+    "imagen": "img/mascotas/tigrillo.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 3,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": false,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Cazar juguetes",
+      "Lugares altos",
+      "Comer a su hora"
+    ],
+    "historia": "Tigrillo era un gato de colonia en un parque de Jesús María. Se dejó atrapar en una campaña de esterilización y se quedó con nosotros. Es tímido al inicio y fiel después.",
+    "notas": "Mejor en una casa tranquila, sin niños pequeños.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "atun",
+    "nombre": "Atún",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "6 años",
+    "tamano": "Pequeño",
+    "raza": "Atigrado mestizo",
+    "peso": 6,
+    "pelaje": "corto",
+    "descripcion": "Gordito, tranquilo y muy buena onda con perros.",
+    "imagen": "img/mascotas/atun.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 2,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": true,
+      "gatos": true
+    },
+    "gustos": [
+      "Su plato lleno",
+      "Dormir en el sofá",
+      "Rascaditas en la barbilla"
+    ],
+    "historia": "Atún vivió con una familia que tenía perros, así que no les teme. Llegó al refugio cuando sus dueños viajaron al extranjero. Es un gato relajado al que nada le estresa.",
+    "notas": "Está a dieta: le controlamos las porciones.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "esmeralda",
+    "nombre": "Esmeralda",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "2 años",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 3.8,
+    "pelaje": "corto",
+    "descripcion": "Ojos verdes hipnóticos y carácter dulce y juguetón.",
+    "imagen": "img/mascotas/esmeralda.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 4,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Jugar con plumas",
+      "Mirar por la ventana",
+      "Esconderse en bolsas"
+    ],
+    "historia": "Esmeralda fue rescatada de una cochera en Pueblo Libre junto a su mamá. Es juguetona en las tardes y una bolita de ronroneos por las noches.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "oreo",
+    "nombre": "Oreo",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "3 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 1.3,
+    "pelaje": "corto",
+    "descripcion": "Gatito blanco y negro, travieso y muy simpático.",
+    "imagen": "img/mascotas/oreo.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 5,
+      "carino": 4,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Atacar tus pies",
+      "Pelotitas de papel",
+      "Dormir en tu almohada"
+    ],
+    "historia": "Oreo llegó con dos hermanitos que ya encontraron hogar. Es el más travieso: trepa, corre y te ataca los pies jugando, para luego dormirse en tu almohada.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "calabaza",
+    "nombre": "Calabaza",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "4 meses",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 1.8,
+    "pelaje": "corto",
+    "descripcion": "Gatita blanca y naranja, exploradora y valiente.",
+    "imagen": "img/mascotas/calabaza.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 4,
+      "independencia": 3
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": false
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Explorar",
+      "Rascadores",
+      "Sobres de comida húmeda"
+    ],
+    "historia": "Calabaza fue encontrada en la vereda de una avenida en Independencia, maullando a todo pulmón. Es valiente y curiosa: en cuanto llega a un lugar nuevo, lo revisa todo.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "zanahoria",
+    "nombre": "Zanahoria",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "1 año",
+    "tamano": "Pequeño",
+    "raza": "Mestizo",
+    "peso": 4.2,
+    "pelaje": "corto",
+    "descripcion": "Joven, cariñoso y juguetón. Se lleva bien con otros gatos.",
+    "imagen": "img/mascotas/zanahoria.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 4,
+      "carino": 5,
+      "independencia": 2
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Jugar a las escondidas",
+      "Cañas con plumas",
+      "Dormir acompañado"
+    ],
+    "historia": "Zanahoria fue rescatado de un parque en Magdalena, donde alguien lo dejó en una caja. Es muy sociable y disfruta la compañía de otros gatos.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "mandarina",
+    "nombre": "Mandarina",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "11 años",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 4.5,
+    "pelaje": "largo",
+    "descripcion": "Gata senior serena. Busca un hogar tranquilo para sus años dorados.",
+    "imagen": "img/mascotas/mandarina.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 1,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Tomar sol",
+      "Mantas tibias",
+      "Silencio"
+    ],
+    "historia": "Mandarina vivió once años con una señora que tuvo que mudarse a un asilo. Es tranquila, limpia y muy agradecida. Solo necesita un rincón soleado y alguien que la quiera.",
+    "notas": "Tiene una dieta especial para los riñones.",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  },
+  {
+    "id": "sombra",
+    "nombre": "Sombra",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "tamano": "Pequeño",
+    "raza": "Mestiza",
+    "peso": 3.6,
+    "pelaje": "corto",
+    "descripcion": "Gata negra de ojos dorados, tranquila y muy cariñosa.",
+    "imagen": "img/mascotas/sombra.jpg",
+    "recorte": null,
+    "fondo": null,
+    "portada": null,
+    "personalidad": {
+      "energia": 3,
+      "carino": 4,
+      "independencia": 4
+    },
+    "salud": {
+      "vacunado": true,
+      "desparasitado": true,
+      "esterilizado": true
+    },
+    "convive": {
+      "ninos": true,
+      "perros": null,
+      "gatos": true
+    },
+    "gustos": [
+      "Lugares oscuros y calientitos",
+      "Juguetes con hierba gatera",
+      "Caricias en la cabeza"
+    ],
+    "historia": "Los gatos negros son los que más tardan en ser adoptados. Sombra lleva un año en el refugio esperando a alguien que vea lo dulce que es. Ronronea fuerte y duerme abrazada.",
+    "notas": "",
+    "modalidad": "adopcion",
+    "estado": "disponible",
+    "origen": "refugio",
+    "rescatista": "",
+    "adoptado_el": null
+  }
+]

@@ -1,0 +1,108 @@
+/* Encabezado de las páginas internas: más compacto, con ícono y más contraste */
+
+.cabecera-pagina{
+  position: relative;
+  overflow: hidden;
+  padding: 55px 0 50px;
+  text-align: center;
+  color: var(--color-blanco);
+  background:
+    radial-gradient(circle at 15% 120%, rgba(255, 122, 89, 0.55), transparent 45%),
+    radial-gradient(circle at 90% -20%, rgba(255, 200, 87, 0.35), transparent 40%),
+    linear-gradient(135deg, #1f2a37 0%, var(--color-secundario) 60%, #44566e 100%);
+}
+
+/* Huellitas decorativas de fondo */
+.cabecera-pagina::before,
+.cabecera-pagina::after{
+  content: "\f1b0";                   /* huella (fa-paw) de Font Awesome */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  font-size: 7rem;
+  color: var(--color-blanco);
+  opacity: 0.07;
+}
+
+.cabecera-pagina::before{
+  top: -15px;
+  left: 6%;
+  transform: rotate(-20deg);
+}
+
+.cabecera-pagina::after{
+  bottom: -35px;
+  right: 7%;
+  transform: rotate(25deg);
+}
+
+/* Ícono en un círculo de vidrio que flota y brilla */
+.cabecera-icono{
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  font-size: 2.4rem;
+  color: var(--color-blanco);
+  background: linear-gradient(135deg, rgba(255, 122, 89, 0.35), rgba(255, 200, 87, 0.2));
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 25px rgba(255, 120, 80, 0.45),        /* resplandor coral */
+    0 12px 30px rgba(0, 0, 0, 0.25);
+  animation: flotar 4s ease-in-out infinite;   /* definida en hero.css */
+}
+
+/* Anillo que se expande y desaparece, como una onda */
+.cabecera-icono::after{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 122, 89, 0.7);
+  animation: onda 2.5s ease-out infinite;
+}
+
+@keyframes onda{
+  from{ transform: scale(1);   opacity: 0.8; }
+  to  { transform: scale(1.6); opacity: 0; }
+}
+
+.cabecera-pagina h1{
+  color: var(--color-blanco);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 8px;
+}
+
+/* Contador "7 amigos esperando un hogar" (página Mascotas) */
+.cabecera-contador{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Corazón que late */
+.cabecera-contador i{
+  color: #ff5a5f;
+  font-size: 1.1rem;
+  animation: latido 1.2s ease-in-out infinite;   /* definida en tarjeta-mascota.css */
+}
+
+.cabecera-pagina p{
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+}

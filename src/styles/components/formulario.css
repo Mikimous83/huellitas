@@ -1,0 +1,382 @@
+/* Página de contacto: datos + formulario */
+
+.contacto{
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contacto-info{
+  padding: 35px;
+  border-radius: var(--radio);
+  background: linear-gradient(160deg, var(--color-primario), var(--color-primario-oscuro));
+  color: var(--color-blanco);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.contacto-info h2{
+  color: var(--color-blanco);
+  font-size: 2.2rem;                  /* más grande: se lee bien al proyectar */
+  margin-bottom: 8px;
+}
+
+.contacto-intro{
+  margin: 0 0 28px;
+  opacity: 0.9;
+}
+
+.contacto-lista{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contacto-lista li{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Íconos dentro de círculos blancos translúcidos */
+.contacto-icono{
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  background-color: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.contacto-lista li:hover .contacto-icono{
+  transform: scale(1.1) rotate(-6deg);
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.contacto-lista small{
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.contacto-lista strong{
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;            /* el correo largo se parte en celulares angostos */
+}
+
+.contacto > *{
+  min-width: 0;
+}
+
+.formulario-adopcion{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 35px;
+  border-radius: var(--radio);
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+}
+
+.campo{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-completo{
+  grid-column: 1 / -1;                /* ocupa las dos columnas */
+}
+
+.campo label{
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.campo input,
+.campo select,
+.campo textarea{
+  padding: 13px 16px;
+  border: 2px solid #ece6df;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--color-fondo);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.15);
+}
+
+/* Texto de ejemplo dentro de los campos */
+.campo input::placeholder,
+.campo textarea::placeholder{
+  color: #b5aca4;
+}
+
+/* ----- Checkbox personalizado con los colores de la marca ----- */
+
+.campo-check{
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.campo-check label{
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.campo-check input[type="checkbox"]{
+  appearance: none;                   /* quitamos el del navegador */
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #e2d9d0;
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background var(--transicion), border-color var(--transicion), transform 0.2s ease;
+}
+
+/* La palomita, escondida hasta que se marque */
+.campo-check input[type="checkbox"]::before{
+  content: "\f00c";                   /* palomita (fa-check) de Font Awesome */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--color-blanco);
+  font-size: 0.8rem;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.campo-check input[type="checkbox"]:hover{
+  border-color: var(--color-primario);
+}
+
+.campo-check input[type="checkbox"]:checked{
+  border-color: var(--color-primario);
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  transform: scale(1.08);
+}
+
+.campo-check input[type="checkbox"]:checked::before{
+  transform: scale(1);
+}
+
+.mensaje-exito{
+  grid-column: 1 / -1;
+  display: none;
+  margin: 0;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background-color: #e6f7ec;
+  color: #1e7b45;
+  font-weight: 600;
+}
+
+.mensaje-exito.visible{
+  display: block;
+}
+
+.aviso-apadrinar{
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background-color: #fff8e6;
+  color: var(--color-secundario);
+}
+
+.aviso-apadrinar i{
+  color: var(--color-primario);
+  margin-right: 4px;
+}
+
+.mensaje-exito.es-error{
+  background-color: #fdecea;
+  color: #b3261e;
+}
+
+/* Campo trampa: fuera de la pantalla (no display:none, que algunos robots detectan) */
+.campo-trampa{
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formulario-botones .boton:disabled{
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+/* ----- Mascota elegida (arriba del formulario) ----- */
+
+.formulario-elegida{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #fff1ec, #fff8e6);
+  animation: aparecer 0.5s ease;
+}
+
+.formulario-elegida img{
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-blanco);
+  box-shadow: 0 6px 16px rgba(255, 122, 89, 0.3);
+}
+
+.formulario-elegida small{
+  display: block;
+  font-size: 0.8rem;
+}
+
+.formulario-elegida strong{
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--color-secundario);
+}
+
+.formulario-elegida a{
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.formulario-elegida-corazon{
+  margin-left: auto;
+  font-size: 1.8rem;
+  color: #ff5a5f;
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+/* ----- "¿Dónde vives?" con tarjetas para elegir ----- */
+
+.campo-opciones{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.campo-opciones legend{
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.opcion-tarjeta{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px;
+  border: 2px solid #ece6df;
+  border-radius: 14px;
+  background-color: var(--color-fondo);
+  text-align: center;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion), transform var(--transicion);
+}
+
+/* El círculo del radio queda invisible pero sigue funcionando (y es obligatorio) */
+.opcion-tarjeta input{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcion-tarjeta i{
+  font-size: 1.6rem;
+  color: #c7b9ad;
+  transition: color var(--transicion), scale 0.3s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+.opcion-tarjeta:hover{
+  border-color: #ffc2ae;
+  transform: translateY(-2px);
+}
+
+.opcion-tarjeta:has(input:checked){
+  border-color: var(--color-primario);
+  background-color: #fff1ec;
+  color: var(--color-secundario);
+}
+
+.opcion-tarjeta:has(input:checked) i{
+  color: var(--color-primario);
+  scale: 1.2;
+}
+
+.opcion-tarjeta:has(input:focus-visible){
+  box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.25);
+}
+
+/* Dos botones de envío */
+.formulario-botones{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formulario-botones .boton{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ----- Celular: todo en una columna ----- */
+@media (max-width: 800px){
+  .contacto,
+  .formulario-adopcion,
+  .formulario-botones{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px){
+  .campo-opciones{
+    grid-template-columns: 1fr;
+  }
+
+  .opcion-tarjeta{
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 12px 16px;
+  }
+}

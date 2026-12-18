@@ -1,0 +1,42 @@
+/* Archivo principal de estilos: solo junta todos los demás.
+   Se importa una sola vez en src/main.jsx. */
+
+/* Todo está guardado dentro del proyecto: la web funciona SIN internet. */
+
+/* Íconos de todo el sitio (Font Awesome, carpeta src/assets/fontawesome/):
+   <i className="fa-solid fa-paw"></i>
+   Lista de íconos: https://fontawesome.com/icons (filtra por "Free") */
+@import url("../assets/fontawesome/css/all.min.css");
+
+/* Fuentes (carpeta src/assets/fonts/): Fredoka para títulos, Poppins para texto */
+@import url("base/fuentes.css");
+
+/* Base */
+@import url("base/variables.css");
+@import url("base/base.css");
+@import url("base/utilidades.css");
+
+/* Componentes */
+@import url("components/menu.css");
+@import url("components/hero.css");
+@import url("components/cabecera-pagina.css");
+@import url("components/estadisticas.css");
+@import url("components/tarjeta-mascota.css");
+@import url("components/pasos.css");
+@import url("components/testimonios.css");
+@import url("components/graficos.css");
+@import url("components/faq.css");
+@import url("components/formulario.css");
+@import url("components/llamado-accion.css");
+@import url("components/llamado-final.css");
+@import url("components/pie.css");
+@import url("components/asistente.css");
+@import url("components/extras.css");
+@import url("components/detalle.css");
+@import url("components/test.css");
+@import url("components/ayudar.css");
+@import url("components/admin.css");
+@import url("components/admin-lateral.css");
+@import url("components/errores.css");
+@import url("components/comunidad.css");
+@import url("components/novedades.css");

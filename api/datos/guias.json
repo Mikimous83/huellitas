@@ -1,0 +1,68 @@
+[
+  {
+    "id": "primera-semana-en-casa",
+    "titulo": "La primera semana con tu mascota adoptada",
+    "resumen": "Qué preparar antes de que llegue, cómo organizar los primeros días y por qué la paciencia es la mejor herramienta.",
+    "categoria": "primeros-dias",
+    "contenido": "Adoptar es emocionante, pero para tu nueva mascota todo es desconocido: olores, ruidos, personas y rutinas. Los primeros días marcan cómo se va a sentir en casa, así que vale la pena prepararlos con calma.\n\n## Antes de que llegue\n\n- Un rincón tranquilo con su cama, lejos de la puerta y del ruido.\n- Platos para agua y comida, y el mismo alimento que comía en el refugio.\n- Collar con placa y tu número de celular.\n- Para gatos: arenero, arena sin perfume y un rascador.\n- Revisa ventanas, balcones y cables: muchos escapes pasan la primera semana.\n\n## Los primeros días\n\nDeja que explore a su ritmo. No hace falta presentarle a toda la familia ni a las visitas el mismo día. Si se esconde, no lo saques a la fuerza: ofrécele comida cerca y siéntate en el suelo a hablarle suave.\n\nMantén horarios fijos para comer, pasear y dormir. La rutina le dice que este lugar es seguro.\n\n## Lo que es normal\n\n- Que coma poco el primer o segundo día.\n- Que tenga algún accidente de pipí: limpia sin regañar.\n- Que llore de noche al principio.\n\nSi en tres días no come nada, tiene diarrea fuerte o vómitos, llévalo al veterinario.\n\n## La regla 3-3-3\n\nUna guía que usan muchos refugios: 3 días para descomprimirse, 3 semanas para aprender la rutina y 3 meses para sentirse en casa. Cada animal tiene su tiempo; la paciencia siempre vale la pena.\n\nY recuerda: en Huellitas seguimos contigo después de la adopción. Si tienes dudas, escríbenos por WhatsApp.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-11-20",
+    "destacado": true,
+    "foto": "img/mascotas/luna.jpg"
+  },
+  {
+    "id": "calendario-de-vacunas",
+    "titulo": "Vacunas y desparasitación: el calendario básico",
+    "resumen": "Qué vacunas necesitan perros y gatos, cada cuánto se refuerzan y por qué no conviene saltarse la desparasitación.",
+    "categoria": "salud",
+    "contenido": "Las vacunas protegen a tu mascota de enfermedades graves que todavía circulan en Lima, como el moquillo y el parvovirus en perros. Todos nuestros rescatados salen con sus vacunas al día, pero los refuerzos dependen de ti.\n\n## Perros\n\n- Cachorros: una serie de vacunas desde las 6 a 8 semanas, repetida cada 3 a 4 semanas hasta los 4 meses aproximadamente.\n- Vacuna múltiple (moquillo, parvovirus, hepatitis y otras): refuerzo anual o según indique tu veterinario.\n- Antirrábica: obligatoria y con refuerzo anual.\n\n## Gatos\n\n- Vacuna triple felina desde las 8 semanas, con refuerzos.\n- Antirrábica.\n- Si sale a la calle o convive con otros gatos, pregunta por la vacuna contra leucemia felina.\n\n## Desparasitación\n\n- Interna (pastillas o jarabe): cada 3 meses en adultos; más seguido en cachorros.\n- Externa (pulgas y garrapatas): pipetas, collares o pastillas, según el producto.\n\nUsa siempre productos indicados para la especie: algunos antipulgas para perros son tóxicos para los gatos.\n\n## Lleva un registro\n\nPide el carné de vacunación y guárdalo con una foto en tu celular. Te lo pedirán en guarderías, viajes y peluquerías.\n\nEste calendario es una referencia general: tu veterinario lo ajustará según la edad, la salud y el estilo de vida de tu mascota.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-10-28",
+    "destacado": false,
+    "foto": "img/mascotas/rocky.jpg"
+  },
+  {
+    "id": "alimentos-prohibidos",
+    "titulo": "Alimentos de casa que nunca debes darle",
+    "resumen": "Chocolate, uvas, cebolla y otros alimentos comunes que pueden intoxicar a perros y gatos.",
+    "categoria": "alimentacion",
+    "contenido": "Compartir la comida es una forma de cariño, pero varios alimentos que comemos a diario son peligrosos para ellos, incluso en poca cantidad.\n\n## La lista negra\n\n- Chocolate y café: contienen sustancias que afectan el corazón y el sistema nervioso.\n- Uvas y pasas: pueden dañar los riñones de los perros.\n- Cebolla, ajo y poro: crudos, cocidos o en polvo, dañan los glóbulos rojos.\n- Palta: sobre todo la pepa, la cáscara y las hojas.\n- Xilitol: el endulzante de chicles y productos light; muy tóxico para perros.\n- Huesos cocidos: se astillan y pueden perforar el intestino.\n- Alcohol y masa cruda con levadura.\n\n## Con moderación\n\n- Leche: muchos perros y gatos adultos no la digieren bien.\n- Comidas con mucha grasa o sal, como pollo a la brasa con piel o chicharrón.\n\n## Qué sí pueden comer como premio\n\n- Zanahoria, manzana sin pepas o zapallo cocido, en trocitos.\n- Pollo sancochado sin sal ni hueso.\n\n## Si comió algo peligroso\n\nNo esperes a ver síntomas ni le provoques el vómito sin indicación. Llama a tu veterinario o a una emergencia 24 horas y cuéntales qué comió, cuánto y hace cuánto.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-09-15",
+    "destacado": false,
+    "foto": "img/mascotas/coco.jpg"
+  },
+  {
+    "id": "presentar-a-otra-mascota",
+    "titulo": "Cómo presentar a tu nueva mascota con la que ya tienes",
+    "resumen": "Paso a paso para que el primer encuentro entre perros, gatos o ambos salga bien.",
+    "categoria": "comportamiento",
+    "contenido": "Que dos animales se lleven bien depende mucho de cómo se conocen. Ir despacio evita peleas y sustos que luego cuesta revertir.\n\n## Entre perros\n\n- Preséntalos en terreno neutral, como un parque, cada uno con su correa y una persona.\n- Caminen en paralelo antes de dejarlos olerse.\n- Observa su cuerpo: cola relajada y juego son buena señal; pelo erizado o rigidez, sepáralos con calma.\n- En casa, al principio, platos y juguetes separados.\n\n## Con gatos\n\n- Los primeros días, el gato nuevo en un cuarto propio.\n- Intercambia mantas para que se acostumbren al olor del otro.\n- Luego, que se vean a través de una reja o puerta entreabierta, mientras comen algo rico.\n- Asegúrate de que el gato siempre tenga lugares altos para escapar.\n\n## Señales de que van bien\n\n- Comen tranquilos cerca uno del otro.\n- Se ignoran sin tensión.\n- Juegan por turnos.\n\nAlgunos se hacen amigos en días; otros necesitan semanas. Si después de un tiempo sigue habiendo tensión, consulta con un adiestrador o etólogo.\n\nEn la ficha de cada mascota te indicamos si se lleva bien con perros, gatos y niños, o si aún no lo hemos probado.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-08-30",
+    "destacado": false,
+    "foto": "img/mascotas/simba.jpg"
+  },
+  {
+    "id": "adoptar-un-senior",
+    "titulo": "Por qué adoptar una mascota senior",
+    "resumen": "Los perros y gatos mayores son los que más esperan en los refugios, y también los que más rápido se adaptan.",
+    "categoria": "primeros-dias",
+    "contenido": "En los refugios, los animales mayores suelen ver pasar a los cachorros mientras ellos esperan meses o años. Sin embargo, tienen mucho que dar.\n\n## Lo que ganas\n\n- Su personalidad ya está formada: sabes cómo es desde el primer día.\n- Muchos ya saben hacer sus necesidades fuera y caminar con correa.\n- Suelen tener menos energía: ideales para departamentos o para personas tranquilas.\n- Agradecen el sofá y la compañía más que nada.\n\n## Lo que debes considerar\n\n- Controles veterinarios dos veces al año.\n- Posibles dietas especiales o medicación.\n- Paseos más cortos y frecuentes.\n\n## ¿Qué edad es senior?\n\nComo referencia, en perros desde los 7 años y en gatos desde los 10, aunque los perros grandes envejecen antes que los pequeños.\n\nSi no puedes adoptar, también puedes apadrinar a uno de nuestros mayores desde el Club Huellitas y ayudar con sus gastos.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-07-12",
+    "destacado": false,
+    "foto": "img/mascotas/toby.jpg"
+  },
+  {
+    "id": "gatos-de-departamento",
+    "titulo": "Gatos felices en departamento",
+    "resumen": "Mallas, rascadores y juego diario: lo que necesita un gato para vivir bien sin salir a la calle.",
+    "categoria": "comportamiento",
+    "contenido": "Un gato puede vivir feliz toda su vida dentro de un departamento si su entorno le permite trepar, rascar, cazar jugando y descansar tranquilo.\n\n## Seguridad primero\n\nInstala mallas de protección en ventanas y balcones. Las caídas desde altura son una de las emergencias más comunes en gatos de ciudad, incluso en pisos bajos.\n\n## Su espacio\n\n- Rascadores altos y estables, cerca de donde duerme.\n- Repisas o muebles a distintas alturas para trepar y observar.\n- Un escondite: una caja de cartón también funciona.\n- El arenero lejos de su comida y siempre limpio.\n\n## Juego diario\n\nDos sesiones de 10 a 15 minutos con una caña o pluma imitan la caza y evitan el aburrimiento. Termina el juego dejándole atrapar el juguete y dale un premio.\n\n## Señales de aburrimiento\n\n- Rasca muebles o muerde plantas.\n- Maúlla mucho de noche.\n- Come por ansiedad.\n\nCon un poco de creatividad, tu departamento puede ser su lugar favorito del mundo.",
+    "autor": "Equipo Huellitas",
+    "fecha": "2026-06-05",
+    "destacado": false,
+    "foto": "img/mascotas/michi.jpg"
+  }
+]

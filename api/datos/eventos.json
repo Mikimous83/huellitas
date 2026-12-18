@@ -1,0 +1,58 @@
+[
+  {
+    "id": "feria-ene",
+    "titulo": "Feria de adopción de verano",
+    "tipo": "feria",
+    "fecha": "2027-01-16",
+    "hora_inicio": "10:00",
+    "hora_fin": "17:00",
+    "lugar": "Parque Kennedy",
+    "distrito": "Miraflores",
+    "descripcion": "Ven a conocer en persona a nuestros perros y gatos. Habrá voluntarios para resolver tus dudas y podrás iniciar tu solicitud ahí mismo.",
+    "precio": "Gratis",
+    "enlace": "",
+    "foto": ""
+  },
+  {
+    "id": "esteril-ene",
+    "titulo": "Campaña de esterilización a costo social",
+    "tipo": "esterilizacion",
+    "fecha": "2027-01-23",
+    "hora_inicio": "08:00",
+    "hora_fin": "14:00",
+    "lugar": "Local comunal Las Flores",
+    "distrito": "San Juan de Lurigancho",
+    "descripcion": "Esterilización para perros y gatos con veterinarios aliados. Cupos limitados: reserva por WhatsApp. Ayuno de 8 horas antes de la cirugía.",
+    "precio": "S/ 40 a costo social",
+    "enlace": "",
+    "foto": ""
+  },
+  {
+    "id": "vacuna-feb",
+    "titulo": "Vacunación antirrábica gratuita",
+    "tipo": "vacunacion",
+    "fecha": "2027-02-06",
+    "hora_inicio": "09:00",
+    "hora_fin": "13:00",
+    "lugar": "Plaza principal",
+    "distrito": "Surquillo",
+    "descripcion": "Trae a tu perro o gato con collar y correa (los gatos en transportador). Mayores de 3 meses.",
+    "precio": "Gratis",
+    "enlace": "",
+    "foto": ""
+  },
+  {
+    "id": "voluntarios-feb",
+    "titulo": "Jornada de voluntariado en el refugio",
+    "tipo": "voluntariado",
+    "fecha": "2027-02-13",
+    "hora_inicio": "09:00",
+    "hora_fin": "12:00",
+    "lugar": "Refugio Huellitas",
+    "distrito": "Lima",
+    "descripcion": "Paseos, baños y mucho cariño. Ideal si es tu primera vez como voluntario: te enseñamos todo. Ven con ropa cómoda.",
+    "precio": "Gratis",
+    "enlace": "",
+    "foto": ""
+  }
+]

@@ -1,0 +1,834 @@
+/* Panel de administración (/admin) */
+
+/* Enlace discreto en el pie de página */
+.pie-admin{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+  color: inherit;
+  font-size: 0.85em;
+  opacity: 0.6;
+  text-decoration: none;
+  transition: opacity var(--transicion);
+}
+
+.pie-admin:hover{
+  opacity: 1;
+}
+
+.admin{
+  min-height: 100vh;
+  background-color: #f5f1ec;
+  background-image: none;
+}
+
+/* ===================== Barra superior ===================== */
+
+.admin-barra{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 28px;
+  background: linear-gradient(90deg, #1c2532, var(--color-secundario));
+  color: var(--color-blanco);
+  box-shadow: 0 8px 25px rgba(28, 37, 50, 0.25);
+}
+
+.admin-marca{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-marca .logo{
+  width: 40px;
+  height: 40px;
+}
+
+.admin-marca strong{
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.admin-marca small{
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.admin-pestanas{
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-pestanas button{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.admin-pestanas button:hover{
+  color: var(--color-blanco);
+}
+
+.admin-pestanas button.activa{
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  box-shadow: 0 6px 16px rgba(255, 122, 89, 0.4);
+}
+
+.admin-salida{
+  display: flex;
+  gap: 8px;
+}
+
+.admin-salida a,
+.admin-salida button{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: none;
+  color: var(--color-blanco);
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.admin-salida a:hover,
+.admin-salida button:hover{
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ===================== Contenido ===================== */
+
+.admin-contenido{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 34px 24px 80px;
+}
+
+.admin-titulo{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-titulo h2{
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.admin-titulo p{
+  margin: 0;
+}
+
+.admin-titulo .boton{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-cargando,
+.admin-vacio{
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.admin-vacio i{
+  font-size: 2.6rem;
+  color: #d8cbbf;
+}
+
+.admin-mensaje{
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #fff4e0;
+  color: #8a5a10;
+  font-weight: 500;
+}
+
+.admin-mensaje.es-error{
+  background-color: #fdecea;
+  color: #b3261e;
+}
+
+.admin-nota{
+  color: #b7791f;
+}
+
+/* Filtros por estado */
+.admin-filtros{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.admin-filtros button{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid #e6ddd3;
+  border-radius: 50px;
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-filtros button span{
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background-color: #f2ece5;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.admin-filtros button.activo{
+  border-color: var(--color-secundario);
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+.admin-filtros button.activo span{
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ===================== Solicitudes ===================== */
+
+.admin-solicitudes{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.admin-solicitud{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 20px;
+  border-left: 5px solid #cbbfb3;
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+}
+
+.admin-solicitud[data-estado="nueva"]{ border-left-color: var(--color-primario); }
+.admin-solicitud[data-estado="en_revision"]{ border-left-color: #f6ad3b; }
+.admin-solicitud[data-estado="aprobada"]{ border-left-color: #22c55e; }
+.admin-solicitud[data-estado="rechazada"]{ border-left-color: #a39a92; opacity: 0.8; }
+
+.admin-solicitud header{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-solicitud h3{
+  margin: 0 0 2px;
+  font-size: 1.25rem;
+}
+
+.admin-solicitud header small{
+  font-size: 0.82rem;
+}
+
+.admin-solicitud select,
+.admin-mascota select{
+  padding: 7px 10px;
+  border: 1.5px solid #e6ddd3;
+  border-radius: 10px;
+  background-color: var(--color-fondo);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  cursor: pointer;
+}
+
+.admin-contacto{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.admin-contacto i{
+  width: 18px;
+  color: var(--color-primario);
+}
+
+.admin-ver-mas{
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primario-oscuro);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.admin-motivo{
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+  font-style: italic;
+}
+
+.admin-solicitud footer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.admin-solicitud footer .boton{
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.admin-borrar{
+  border: none;
+  background: none;
+  color: #c0392b;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* ===================== Campos del panel ===================== */
+
+.admin-campo{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-campo > span{
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-secundario);
+}
+
+.admin-campo > span small{
+  font-weight: 400;
+  color: var(--color-texto);
+}
+
+.admin-campo input,
+.admin-campo textarea{
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #ece6df;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.admin-campo input:focus,
+.admin-campo textarea:focus{
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.15);
+}
+
+.admin-fila{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.admin-opciones{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+}
+
+.admin-opciones label{
+  position: relative;
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-opciones label.activa{
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+  box-shadow: 0 3px 10px rgba(45, 58, 74, 0.12);
+}
+
+/* El círculo del radio queda invisible, encima de su opción (sigue funcionando con teclado) */
+.admin-opciones input{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-opciones label:has(input:focus-visible){
+  outline: 3px solid rgba(255, 122, 89, 0.4);
+}
+
+.admin-grupo{
+  margin: 0;
+  padding: 14px 16px;
+  border: 2px solid #f0e8e0;
+  border-radius: 14px;
+}
+
+.admin-grupo legend{
+  padding: 0 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-secundario);
+}
+
+.admin-casillas{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-casillas label{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.admin-casillas input{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+}
+
+.admin-rango{
+  display: grid;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.admin-rango > span{
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.admin-rango strong{
+  color: var(--color-primario);
+}
+
+.admin-rango input{
+  accent-color: var(--color-primario);
+}
+
+.admin-rango small{
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.admin-estrellas{
+  display: flex;
+  gap: 4px;
+}
+
+.admin-estrellas button{
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #f5b301;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.admin-password{
+  position: relative;
+}
+
+.admin-password button{
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+/* ===================== Mascotas e historias ===================== */
+
+.admin-mascotas,
+.admin-historias{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.admin-mascota,
+.admin-historia{
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+}
+
+.admin-mascota img,
+.admin-historia img{
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  object-fit: cover;
+  background-color: #f2ece5;
+}
+
+.admin-mascota[data-estado="adoptado"] img{
+  filter: grayscale(0.6);
+  opacity: 0.7;
+}
+
+.admin-mascota h3,
+.admin-historia h3{
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.admin-mascota-info{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-mascota-info small{
+  font-size: 0.8rem;
+}
+
+/* Etiqueta de color según el estado */
+.admin-mascota select{
+  border-left: 4px solid #22c55e;
+}
+
+.admin-mascota[data-estado="reservado"] select{ border-left-color: #f6ad3b; }
+.admin-mascota[data-estado="adoptado"] select{ border-left-color: #a39a92; }
+
+.admin-mascota-acciones{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-mascota-acciones a,
+.admin-mascota-acciones button{
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-content: center;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.admin-mascota-acciones a:hover,
+.admin-mascota-acciones button:hover{
+  background-color: #fff1ec;
+  color: var(--color-primario);
+}
+
+.admin-mascota-acciones .admin-borrar:hover{
+  background-color: #fdecea;
+  color: #c0392b;
+}
+
+.admin-historia{
+  align-items: start;
+}
+
+.admin-historia p{
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.admin-mini-estrellas{
+  color: #f5b301;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* ===================== Ventana (agregar / editar) ===================== */
+
+.admin-modal{
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+}
+
+.admin-modal::backdrop{
+  background-color: rgba(28, 37, 50, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.admin-modal > header{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 26px;
+  border-bottom: 1px solid #f0e8e0;
+  background-color: var(--color-blanco);
+}
+
+.admin-modal > header h2{
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.admin-modal > header button{
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-fondo);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.admin-form{
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  padding: 24px 26px 28px;
+}
+
+.admin-form-foto{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.admin-form-foto img,
+.admin-sin-foto{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.admin-sin-foto{
+  display: grid;
+  place-content: center;
+  border: 2px dashed #e0d4c8;
+  background-color: var(--color-fondo);
+  color: #cbbfb3;
+  font-size: 2.6rem;
+}
+
+.admin-form-foto .boton{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.admin-form-foto small{
+  font-size: 0.78rem;
+}
+
+.admin-form-datos{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;                       /* deja que la columna se achique en vez de desbordar */
+}
+
+.admin-fila > *{
+  min-width: 0;
+}
+
+.admin-acciones{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ===================== Login ===================== */
+
+.admin-login{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 122, 89, 0.4), transparent 35%),
+    radial-gradient(circle at 10% 85%, rgba(255, 200, 87, 0.25), transparent 35%),
+    linear-gradient(135deg, #18202b 0%, #243041 55%, #33324a 100%);
+}
+
+.admin-login-caja{
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 34px;
+  border-radius: 28px;
+  background-color: var(--color-blanco);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.admin-login-logo .logo{
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+
+.admin-login-caja h1{
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.admin-login-caja p{
+  margin: 0;
+}
+
+.admin-login-caja .admin-campo{
+  text-align: left;
+}
+
+.admin-volver{
+  color: var(--color-texto);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.admin-volver:hover{
+  color: var(--color-primario);
+}
+
+/* ===================== Pantallas pequeñas ===================== */
+
+@media (max-width: 900px){
+  .admin-barra{
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .admin-pestanas{
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-pestanas button{
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .admin-salida{
+    margin-left: auto;
+  }
+
+  .admin-form{
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-foto img,
+  .admin-sin-foto{
+    width: 180px;
+  }
+}
+
+@media (max-width: 560px){
+  .admin-fila{
+    grid-template-columns: 1fr;
+  }
+
+  .admin-solicitudes{
+    grid-template-columns: 1fr;
+  }
+
+  .admin-salida a span,
+  .admin-marca small{
+    display: none;
+  }
+}

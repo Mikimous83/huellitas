@@ -1,0 +1,345 @@
+/* Casos de éxito: tarjetas que giran en 3D
+   frente  → foto de la mascota
+   reverso → la historia                                  */
+
+.testimonios{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* La tarjeta: "perspective" da profundidad al giro */
+.testimonio{
+  height: 340px;
+  perspective: 1200px;
+}
+
+/* Lo que realmente gira */
+.testimonio-interior{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;       /* mantiene las dos caras en 3D */
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* Gira cuando JS le pone la clase "girada" (botón "Conoce su historia") */
+.testimonio.girada .testimonio-interior{
+  transform: rotateY(180deg);
+}
+
+/* Solo se puede hacer clic en la cara que se está viendo */
+.testimonio-reverso,
+.testimonio.girada .testimonio-frente{
+  pointer-events: none;
+}
+
+.testimonio.girada .testimonio-reverso{
+  pointer-events: auto;
+}
+
+/* Las dos caras, una encima de otra */
+.testimonio-cara{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  backface-visibility: hidden;        /* oculta la cara que queda de espaldas */
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow var(--transicion);
+}
+
+.testimonio:hover .testimonio-cara{
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ----- Frente: foto ----- */
+
+.testimonio-frente img,
+.testimonio-dibujo{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dibujo cuando no hay foto */
+.testimonio-dibujo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 70px;
+  font-size: 6.5rem;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.6), transparent 50%),
+    linear-gradient(135deg, #ffd6c9 0%, #ffe9b8 100%);
+}
+
+/* Degradado oscuro abajo para leer el nombre */
+.testimonio-frente::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 42, 55, 0.85) 0%, transparent 55%);
+}
+
+.testimonio-frente-info{
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 22px;
+  z-index: 2;
+  color: var(--color-blanco);
+}
+
+.testimonio-frente-info h3{
+  margin: 2px 0 0;
+  font-size: 1.9rem;
+  color: var(--color-blanco);
+}
+
+.testimonio-frente-info small{
+  opacity: 0.85;
+}
+
+/* Botón "Conoce su historia" arriba a la derecha */
+.testimonio-girar{
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-primario);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+}
+
+.testimonio-girar:hover{
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  transform: scale(1.06);
+}
+
+/* Botón "Volver" arriba a la izquierda del reverso */
+.testimonio-volver{
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  padding: 5px 12px;
+  border: 2px solid #ffe0d6;
+  border-radius: 50px;
+  background-color: transparent;
+  color: var(--color-primario);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+
+.testimonio-volver:hover{
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+/* ----- Reverso: historia ----- */
+
+.testimonio-reverso{
+  transform: rotateY(180deg);         /* empieza dada vuelta */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px 30px;
+  background-color: var(--color-blanco);
+  border-bottom: 5px solid var(--color-primario);
+}
+
+/* Comillas grandes decorativas */
+.testimonio-reverso::before{
+  content: "“";
+  position: absolute;
+  top: 5px;
+  right: 25px;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--color-acento);
+  opacity: 0.6;
+  font-family: Georgia, serif;
+}
+
+.testimonio-texto{
+  font-style: italic;
+  margin: 0 0 25px;
+}
+
+.testimonio-autor{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.testimonio-autor strong{
+  display: block;
+  color: var(--color-secundario);
+}
+
+.testimonio-autor small{
+  color: var(--color-primario);
+}
+
+/* ----- Estrellas ----- */
+
+.estrellas{
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  color: var(--color-acento);
+  text-shadow: 0 2px 6px rgba(255, 200, 87, 0.5);
+}
+
+.testimonio-frente-info .estrellas{
+  margin-bottom: 0;
+}
+
+/* ----- Avatar con iniciales ----- */
+
+.avatar{
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--color-blanco), 0 0 0 5px #ffd9cc;   /* doble aro */
+}
+
+/* ===================== Animaciones ===================== */
+
+/* 1. Entrada: cada tarjeta sube y aparece, una tras otra (--i = su número) */
+.testimonio{
+  opacity: 0;
+  translate: 0 50px;
+  transition:
+    opacity 0.7s ease calc(var(--i, 0) * 0.12s),
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i, 0) * 0.12s);
+}
+
+.testimonio.visible{
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 2. Hover: la tarjeta sube un poco (sin retraso) */
+.testimonio.visible:hover{
+  translate: 0 -8px;
+  transition-delay: 0s;
+}
+
+/* 3. Foto con zoom lento constante ("Ken Burns"), desfasado entre tarjetas */
+.testimonio-frente img{
+  animation: ken-burns 14s ease-in-out calc(var(--i, 0) * -2.3s) infinite alternate;
+  transition: filter 0.5s ease;
+}
+
+.testimonio:hover .testimonio-frente img{
+  animation-play-state: paused;
+  filter: brightness(1.08) saturate(1.15);
+}
+
+@keyframes ken-burns{
+  from{ transform: scale(1)    translate(0, 0); }
+  to  { transform: scale(1.12) translate(-2%, -2%); }
+}
+
+/* 4. Estrellas: se encienden una por una al aparecer la tarjeta */
+.testimonio-frente-info .estrellas i{
+  display: inline-block;
+  opacity: 0;
+  scale: 0.3;
+}
+
+.testimonio.visible .testimonio-frente-info .estrellas i{
+  animation: encender 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.12s + 0.5s + var(--s, 0) * 0.1s);
+}
+
+@keyframes encender{
+  from{ opacity: 0; scale: 0.3; rotate: -45deg; }
+  to  { opacity: 1; scale: 1;   rotate: 0deg; }
+}
+
+/* ...y brillan en ola al pasar el mouse
+   (con transform, para no reiniciar la animación de encendido) */
+.testimonio-frente-info .estrellas i{
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+  transition-delay: calc(var(--s, 0) * 0.06s);
+}
+
+.testimonio:hover .testimonio-frente-info .estrellas i{
+  transform: scale(1.25);
+  text-shadow: 0 0 12px rgba(255, 200, 87, 0.9);
+}
+
+/* 5. Nombre y datos suben un poco con el hover */
+.testimonio-frente-info{
+  transition: translate 0.4s ease;
+}
+
+.testimonio:hover .testimonio-frente-info{
+  translate: 0 -6px;
+}
+
+/* 6. Botón "Conoce su historia": late cada pocos segundos para invitar al clic */
+.testimonio-girar{
+  animation: invitar 3.5s ease-in-out calc(1.5s + var(--i, 0) * 0.4s) infinite;
+}
+
+@keyframes invitar{
+  0%, 80%, 100%{ box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(255, 255, 255, 0.7); }
+  90%          { box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15), 0 0 0 10px rgba(255, 255, 255, 0); }
+}
+
+/* El ícono gira al apuntar el botón */
+.testimonio-girar i{
+  transition: rotate 0.5s ease;
+}
+
+.testimonio-girar:hover i{
+  rotate: 180deg;
+}
+
+/* Si la persona prefiere menos movimiento (accesibilidad), sin animación */
+@media (prefers-reduced-motion: reduce){
+  .testimonio-interior{
+    transition: none;
+  }
+
+  .testimonio{
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+
+  .testimonio-frente img,
+  .testimonio-girar{
+    animation: none;
+  }
+
+  .testimonio-frente-info .estrellas i{
+    opacity: 1;
+    scale: 1;
+    animation: none;
+  }
+}

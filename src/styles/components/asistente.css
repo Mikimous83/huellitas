@@ -1,0 +1,404 @@
+/* Asistente virtual: burbuja flotante + ventana de chat */
+
+/* ----- Burbuja ----- */
+
+.asistente-burbuja{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 300;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6rem;
+  color: var(--color-blanco);
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+  box-shadow: 0 12px 30px rgba(255, 122, 89, 0.5);
+  cursor: pointer;
+  transition: transform var(--transicion);
+}
+
+.asistente-burbuja:hover{
+  transform: scale(1.08);
+}
+
+/* Onda que sale de la burbuja para llamar la atención */
+.asistente-burbuja::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--color-primario);
+  animation: onda-asistente 2.2s ease-out infinite;
+}
+
+.asistente.abierto .asistente-burbuja::before{
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes onda-asistente{
+  from{ transform: scale(1);   opacity: 0.7; }
+  to  { transform: scale(1.7); opacity: 0; }
+}
+
+/* Cambia la huella por una X al abrir */
+.asistente-burbuja i{
+  position: absolute;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.icono-cerrar{
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.asistente.abierto .icono-abrir{
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.asistente.abierto .icono-cerrar{
+  opacity: 1;
+  transform: rotate(0);
+}
+
+/* ----- Globo de bienvenida ----- */
+
+.asistente-globo{
+  position: fixed;
+  right: 100px;
+  bottom: 36px;
+  z-index: 300;
+  max-width: 230px;
+  padding: 10px 16px;
+  border-radius: 14px 14px 4px 14px;
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--sombra-fuerte);
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.asistente-globo.visible{
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ----- Ventana del chat ----- */
+
+.asistente-panel{
+  position: fixed;
+  right: 24px;
+  bottom: 102px;
+  z-index: 300;
+  width: 370px;
+  height: min(560px, calc(100vh - 130px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: var(--color-fondo);
+  box-shadow: 0 25px 60px rgba(45, 58, 74, 0.3);
+  transform-origin: bottom right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.asistente.abierto .asistente-panel{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.asistente-cabecera{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  color: var(--color-blanco);
+  background: linear-gradient(135deg, var(--color-secundario), #44566e);
+}
+
+.asistente-cabecera strong{
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+}
+
+.asistente-cabecera small{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.85;
+}
+
+.asistente-avatar .logo{
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.punto-en-linea{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;
+}
+
+.asistente-cerrar{
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-blanco);
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.asistente-cerrar:hover{
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ----- Mensajes ----- */
+
+.asistente-mensajes{
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.mensaje{
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  animation: entrar-mensaje 0.25s ease;
+}
+
+.mensaje.bot{
+  align-self: flex-start;
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 3px 10px rgba(45, 58, 74, 0.06);
+}
+
+.mensaje.usuario{
+  align-self: flex-end;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border-bottom-right-radius: 4px;
+}
+
+.mensaje ul,
+.mensaje ol{
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.mensaje ul.sin-vinetas{
+  list-style: none;
+  padding-left: 0;
+}
+
+.mensaje ul.sin-vinetas i{
+  width: 18px;
+  color: var(--color-primario);
+}
+
+@keyframes entrar-mensaje{
+  from{ opacity: 0; transform: translateY(8px); }
+  to  { opacity: 1; transform: translateY(0); }
+}
+
+/* "Escribiendo..." (tres puntitos que saltan) */
+.mensaje.escribiendo{
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+}
+
+.mensaje.escribiendo span{
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #c9c2bb;
+  animation: saltar 1s ease-in-out infinite;
+}
+
+.mensaje.escribiendo span:nth-child(2){ animation-delay: 0.15s; }
+.mensaje.escribiendo span:nth-child(3){ animation-delay: 0.3s; }
+
+@keyframes saltar{
+  0%, 60%, 100%{ transform: translateY(0); }
+  30%          { transform: translateY(-6px); }
+}
+
+/* ----- Botones de respuesta rápida ----- */
+
+.asistente-acciones{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.asistente-chip,
+.asistente-enlace{
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+}
+
+.asistente-chip{
+  border: 1.5px solid var(--color-primario);
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+}
+
+.asistente-chip:hover{
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.asistente-enlace{
+  border: 1.5px solid var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.asistente-enlace:hover{
+  transform: translateY(-2px);
+}
+
+/* ----- Tarjetita de mascota dentro del chat ----- */
+
+.asistente-mascota{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  text-decoration: none;
+  transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.asistente-mascota:hover{
+  transform: translateX(4px);
+  background-color: #fff1ec;
+}
+
+.asistente-mascota img{
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.asistente-mascota strong{
+  display: block;
+}
+
+.asistente-mascota small{
+  color: var(--color-texto);
+  font-size: 0.78rem;
+}
+
+.asistente-mascota > span{
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.asistente-mascota > span.es-reservado{
+  background-color: #f6ad3b;
+}
+
+/* ----- Caja para escribir ----- */
+
+.asistente-formulario{
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--color-blanco);
+  border-top: 1px solid #f0e9e2;
+}
+
+.asistente-formulario input{
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border: 2px solid #f0e9e2;
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background-color: var(--color-fondo);
+  transition: border-color var(--transicion);
+}
+
+.asistente-formulario input:focus{
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.asistente-formulario button{
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  cursor: pointer;
+  transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.asistente-formulario button:hover{
+  background-color: var(--color-primario-oscuro);
+  transform: rotate(-12deg) scale(1.05);
+}
+
+/* ----- Celular: ocupa casi toda la pantalla ----- */
+@media (max-width: 500px){
+  .asistente-panel{
+    right: 10px;
+    left: 10px;
+    bottom: 96px;
+    width: auto;
+    height: calc(100vh - 120px);
+  }
+
+  .asistente-globo{
+    display: none;
+  }
+}

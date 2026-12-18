@@ -1,0 +1,199 @@
+/* Menú superior
+   - Normal: blanco translúcido, pegado arriba (sticky).
+   - .sobre-hero: en Inicio flota transparente encima de la portada.
+   - .con-scroll: al bajar, se pone blanco con sombra y se achica.
+   (Las clases las pone js/components/Menu.js) */
+
+.menu-navegacion{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--alto-menu);       /* reserva el espacio mientras carga */
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.menu-contenido{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--alto-menu);
+  transition: min-height 0.4s ease;
+}
+
+/* ----- Logo ----- */
+
+.menu-logo{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.menu-logo .logo{
+  width: 44px;
+  height: 44px;
+  transition: transform 0.5s ease;
+}
+
+.menu-logo:hover .logo{
+  transform: rotate(-15deg) scale(1.1);
+}
+
+.menu-logo-texto{
+  font-family: var(--fuente-titulos);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  transition: color 0.4s ease;
+}
+
+/* ----- Enlaces con línea animada ----- */
+
+.menu-navegacion ul{
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-navegacion ul a{
+  position: relative;
+  display: block;
+  padding: 8px 12px;
+  color: var(--color-secundario);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* La línea crece de izquierda a derecha al pasar el mouse */
+.menu-navegacion ul a::after{
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--color-primario);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.menu-navegacion ul a:hover::after,
+.menu-navegacion ul a.actual::after{
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.menu-navegacion ul a:hover,
+.menu-navegacion ul a.actual{
+  color: var(--color-primario);
+}
+
+/* ----- Al bajar la página ----- */
+
+.menu-navegacion.con-scroll{
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 6px 25px rgba(45, 58, 74, 0.1);
+}
+
+.menu-navegacion.con-scroll .menu-contenido{
+  min-height: 64px;
+}
+
+/* ----- Transparente sobre la portada (Inicio) ----- */
+
+.menu-navegacion.sobre-hero{
+  position: fixed;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.sobre-hero .menu-logo-texto,
+.sobre-hero ul a,
+.sobre-hero .menu-boton{
+  color: var(--color-blanco);
+}
+
+.sobre-hero ul a:hover,
+.sobre-hero ul a.actual{
+  color: var(--color-acento);
+}
+
+.sobre-hero ul a::after{
+  background-color: var(--color-acento);
+}
+
+/* Cuando bajas (o abres el menú en celular) vuelve a ser blanco */
+.sobre-hero.con-scroll,
+.sobre-hero.menu-abierto{
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 25px rgba(45, 58, 74, 0.1);
+}
+
+.sobre-hero.con-scroll .menu-logo-texto,
+.sobre-hero.con-scroll ul a,
+.sobre-hero.con-scroll .menu-boton,
+.sobre-hero.menu-abierto .menu-logo-texto,
+.sobre-hero.menu-abierto ul a,
+.sobre-hero.menu-abierto .menu-boton{
+  color: var(--color-secundario);
+}
+
+.sobre-hero.con-scroll ul a:hover,
+.sobre-hero.con-scroll ul a.actual,
+.sobre-hero.menu-abierto ul a.actual{
+  color: var(--color-primario);
+}
+
+.sobre-hero.con-scroll ul a::after,
+.sobre-hero.menu-abierto ul a::after{
+  background-color: var(--color-primario);
+}
+
+/* ----- Botón hamburguesa: oculto en computadora ----- */
+
+.menu-boton{
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--color-secundario);
+  cursor: pointer;
+}
+
+/* Ícono ☰ en naranja (en la portada se ve blanco hasta bajar) */
+.menu-boton,
+.sobre-hero.con-scroll .menu-boton,
+.sobre-hero.menu-abierto .menu-boton{
+  color: var(--color-primario);
+}
+
+@media (max-width: 950px){
+  .menu-boton{
+    display: block;
+  }
+
+  .menu-contenido{
+    flex-wrap: wrap;
+  }
+
+  .menu-navegacion ul{
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 15px;
+  }
+
+  .menu-navegacion ul.abierto{
+    display: flex;
+  }
+}

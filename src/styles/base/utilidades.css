@@ -1,0 +1,130 @@
+/* Clases reutilizables: contenedor, secciones y botones */
+
+.contenedor{
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.seccion{
+  padding: 90px 0;
+}
+
+.seccion-blanca{
+  background-color: var(--color-blanco);
+}
+
+.seccion-titulo{
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 10px;
+}
+
+.seccion-subtitulo{
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+
+.centrado{
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* ----- Botones ----- */
+
+.boton{
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+.boton:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.boton-primario{
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  box-shadow: 0 10px 25px rgba(255, 120, 80, 0.35);   /* sombra coral */
+}
+
+.boton-primario:hover{
+  background-color: var(--color-primario-oscuro);
+  box-shadow: 0 16px 32px rgba(255, 120, 80, 0.45);
+}
+
+.boton-secundario{
+  background-color: transparent;
+  color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+.boton-secundario:hover{
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+}
+
+.boton-bloque{
+  display: block;
+  width: 100%;
+}
+
+/* Botón principal grande y llamativo */
+.boton-grande{
+  padding: 18px 40px;
+  font-size: 1.1rem;
+}
+
+/* Brillo que cruza el botón cada pocos segundos */
+.boton-brillo{
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(255, 122, 89, 0.5);
+}
+
+.boton-brillo::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-20deg);
+  animation: brillo 3.5s ease-in-out infinite;
+}
+
+@keyframes brillo{
+  0%, 60% { left: -75%; }
+  100%    { left: 130%; }
+}
+
+/* Enlace secundario con flechita que se mueve */
+.enlace-flecha{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  color: var(--color-blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-flecha span{
+  transition: transform var(--transicion);
+}
+
+.enlace-flecha:hover span{
+  transform: translateX(6px);
+}

@@ -1,0 +1,502 @@
+/* Ficha de una mascota (/mascotas/luna) */
+
+.detalle{
+  position: relative;
+  padding: 36px 0 90px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 200, 87, 0.22), transparent 35%),
+    radial-gradient(circle at 90% 70%, rgba(255, 122, 89, 0.14), transparent 40%);
+}
+
+.detalle-cargando{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 140px 20px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+  color: var(--color-secundario);
+}
+
+.detalle-cargando i{
+  font-size: 2.6rem;
+  color: var(--color-primario);
+  animation: latido 1s ease-in-out infinite;
+}
+
+.detalle-volver{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transicion), gap var(--transicion);
+}
+
+.detalle-volver:hover{
+  gap: 12px;
+  color: var(--color-primario);
+}
+
+.detalle-grid{
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+/* ----- Foto: la mascota sale por arriba del marco ----- */
+
+.detalle-visual{
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1 / 1;
+  margin: 70px auto 0;               /* espacio arriba para la cabeza que sobresale */
+}
+
+.detalle-foto{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 42% 58% 40% 60% / 50% 50% 50% 50%;
+  background: linear-gradient(160deg, #ffc9ad, var(--color-primario));
+  box-shadow: 0 35px 70px rgba(255, 122, 89, 0.35);
+  animation: mancha-detalle 12s ease-in-out infinite alternate;
+}
+
+.detalle-foto img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Recorte (la mascota sin fondo): más grande y anclado abajo.
+   - Dentro de .detalle-foto: la mancha lo corta con su forma (el cuerpo no se sale).
+   - .detalle-recorte-arriba: fuera de la mancha, solo su mitad de arriba
+     → la cabeza y las orejas sobresalen del marco. */
+.detalle-recorte{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 100%;
+  scale: 1.15;
+  animation: asomarse 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  pointer-events: none;
+}
+
+.detalle-recorte-arriba{
+  z-index: 1;
+  clip-path: inset(-50% -50% 50% -50%);
+}
+
+@keyframes asomarse{
+  from{ translate: 0 18%; scale: 0.95; }
+  to  { translate: 0 0;   scale: 1.15; }
+}
+
+@keyframes mancha-detalle{
+  /* Radios verticales en 50%: los costados más anchos quedan siempre a media
+     altura, justo donde se juntan las dos copias del recorte */
+  0%  { border-radius: 42% 58% 40% 60% / 50% 50% 50% 50%; }
+  50% { border-radius: 55% 45% 55% 45% / 50% 50% 50% 50%; }
+  100%{ border-radius: 38% 62% 48% 52% / 50% 50% 50% 50%; }
+}
+
+.detalle-sello{
+  position: absolute;
+  z-index: 2;
+  left: -10px;
+  bottom: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  background-color: var(--color-blanco);
+  color: #1e8a4c;
+  font-weight: 700;
+  box-shadow: var(--sombra-fuerte);
+  rotate: -6deg;
+  animation: aparecer-adorno 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) 0.9s both;
+}
+
+.detalle-sello.reservado{
+  color: #b7791f;
+}
+
+.detalle-burbuja{
+  position: absolute;
+  z-index: 2;
+  right: -12px;
+  top: 8%;
+  padding: 12px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  box-shadow: var(--sombra-fuerte);
+  animation:
+    aparecer-adorno 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) 1.2s both,
+    flotar 5s ease-in-out 1.8s infinite;
+}
+
+.detalle-burbuja i{
+  margin-left: 4px;
+  color: var(--color-acento);
+}
+
+/* ----- Datos ----- */
+
+.detalle-especie{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  border-radius: 50px;
+  background-color: #fff1ec;
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.detalle-info h1{
+  margin: 12px 0 14px;
+  font-size: clamp(3rem, 7vw, 4.8rem);
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-secundario) 30%, var(--color-primario));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.detalle-raza{
+  margin: -8px 0 14px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-texto);
+}
+
+.detalle-notas{
+  display: flex;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background-color: #eef6ff;
+  color: var(--color-secundario);
+  font-size: 0.95rem;
+}
+
+.detalle-notas i{
+  margin-top: 4px;
+  color: #3b82f6;
+}
+
+.detalle-padrino{
+  margin: 0;
+  font-weight: 500;
+}
+
+.detalle-apadrinar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1.5px dashed #d9b8e6;
+  border-radius: 14px;
+  background-color: #fbf4ff;
+  color: var(--color-secundario);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color var(--transicion), transform var(--transicion);
+}
+
+.detalle-apadrinar i{
+  color: #8e44ad;
+  font-size: 1.2rem;
+}
+
+.detalle-apadrinar:hover{
+  border-color: #8e44ad;
+  transform: translateY(-2px);
+}
+
+.chips-grandes{
+  flex-wrap: wrap;
+}
+
+.chips-grandes .chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.detalle-historia{
+  font-size: 1.08rem;
+  margin: 0 0 22px;
+}
+
+.detalle-bloque h2{
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.gustos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.gustos li{
+  padding: 7px 14px;
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(45, 58, 74, 0.08);
+  transition: transform var(--transicion);
+}
+
+.gustos li:hover{
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.gustos i{
+  color: var(--color-acento);
+  margin-right: 4px;
+}
+
+.detalle-acciones{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 460px;
+}
+
+.detalle-acciones > .boton{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.detalle-acciones-chicas{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detalle-acciones-chicas .boton,
+.detalle-acciones-chicas .compartir,
+.detalle-acciones-chicas .compartir .boton{
+  width: 100%;
+}
+
+.boton-fav i{
+  color: #e74c3c;
+}
+
+.boton-fav.activo{
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  color: var(--color-blanco);
+}
+
+.boton-fav.activo i{
+  color: var(--color-blanco);
+  animation: salto 0.45s ease;
+}
+
+/* ----- Tarjetas: personalidad, salud, convivencia ----- */
+
+.detalle-tarjetas{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 70px;
+}
+
+.detalle-tarjeta{
+  padding: 28px;
+  border-radius: 24px;
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.detalle-tarjeta:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.detalle-tarjeta h2{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.detalle-tarjeta h2 i{
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-content: center;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  font-size: 1rem;
+}
+
+.lista-salud{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-salud li{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: var(--color-secundario);
+}
+
+.lista-salud li > span{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background-color: #e6f7ec;
+  color: #1e8a4c;
+}
+
+.lista-salud .marca{
+  margin-left: auto;
+  color: #22c55e;
+}
+
+.lista-salud .pendiente > span{
+  background-color: #fff4e0;
+  color: #b7791f;
+}
+
+.lista-salud .pendiente .marca{
+  color: #f6ad3b;
+}
+
+.convive{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.convive li{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 6px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.convive li i{
+  font-size: 1.8rem;
+}
+
+.convive strong{
+  color: var(--color-secundario);
+}
+
+.convive small{
+  font-weight: 600;
+}
+
+.convive .si{
+  background-color: #e6f7ec;
+  color: #1e8a4c;
+}
+
+.convive .no{
+  background-color: #f5f1ed;
+  color: #a39a92;
+}
+
+.convive .no i{
+  opacity: 0.5;
+}
+
+.convive .sin-probar{
+  border: 2px dashed #e6ddd3;
+  background-color: var(--color-blanco);
+  color: #8a7f75;
+}
+
+/* ----- Pantallas más pequeñas ----- */
+
+@media (max-width: 1000px){
+  .detalle-tarjetas{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 850px){
+  .detalle-grid{
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .detalle-visual{
+    width: min(85%, 400px);
+  }
+
+  .detalle-info{
+    text-align: center;
+  }
+
+  .detalle-info .chips,
+  .gustos{
+    justify-content: center;
+  }
+
+  .detalle-acciones{
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px){
+  .detalle-tarjetas{
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-burbuja{
+    right: 0;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .detalle-foto,
+  .detalle-recorte,
+  .detalle-burbuja{ animation: none; }
+}

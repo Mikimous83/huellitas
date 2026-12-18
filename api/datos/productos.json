@@ -1,0 +1,83 @@
+[
+  {
+    "id": "polo",
+    "nombre": "Polo \"Adopta, no compres\"",
+    "descripcion": "Algodón peinado, estampado con huellitas. Con tu compra alimentas a un rescatado por una semana.",
+    "precio": 39,
+    "categoria": "ropa",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "disponible": true,
+    "foto": "",
+    "precio_anterior": 45,
+    "destacado": true
+  },
+  {
+    "id": "tomatodo",
+    "nombre": "Tomatodo térmico",
+    "descripcion": "Acero inoxidable de 600 ml. Mantiene frío o caliente por horas.",
+    "precio": 38,
+    "categoria": "accesorios",
+    "tallas": [],
+    "disponible": true,
+    "foto": "",
+    "precio_anterior": null,
+    "destacado": true
+  },
+  {
+    "id": "tote",
+    "nombre": "Bolsa de tela",
+    "descripcion": "Bolsa reutilizable de lona con el logo de Huellitas.",
+    "precio": 25,
+    "categoria": "accesorios",
+    "tallas": [],
+    "disponible": true,
+    "foto": "",
+    "precio_anterior": null,
+    "destacado": false
+  },
+  {
+    "id": "taza",
+    "nombre": "Taza de cerámica",
+    "descripcion": "Para tu café de cada mañana, con ilustraciones de nuestros rescatados.",
+    "precio": 24,
+    "categoria": "hogar",
+    "tallas": [],
+    "disponible": true,
+    "foto": "",
+    "precio_anterior": 30,
+    "destacado": true
+  },
+  {
+    "id": "stickers",
+    "nombre": "Pack de stickers",
+    "descripcion": "10 stickers resistentes al agua para tu laptop o botella.",
+    "precio": 12,
+    "categoria": "otros",
+    "tallas": [],
+    "disponible": true,
+    "foto": "",
+    "precio_anterior": null,
+    "destacado": true
+  },
+  {
+    "id": "polera",
+    "nombre": "Polera con capucha",
+    "descripcion": "Abrigadora para el invierno limeño. Edición limitada.",
+    "precio": 85,
+    "categoria": "ropa",
+    "tallas": [
+      "S",
+      "M",
+      "L"
+    ],
+    "disponible": false,
+    "foto": "",
+    "precio_anterior": null,
+    "destacado": false
+  }
+]

@@ -1,0 +1,152 @@
+/* Pasos para adoptar y lista de requisitos */
+
+/* Menos espacio entre los pasos y los requisitos */
+.seccion-pasos{
+  padding-bottom: 55px;
+}
+
+.seccion-requisitos{
+  padding-top: 60px;
+  padding-bottom: 60px;               /* menos aire antes del cierre con foto */
+}
+
+/* 4 columnas → 2 → 1 */
+.pasos{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px 30px;                     /* fila (deja sitio a los círculos)  columna */
+  counter-reset: paso;                /* CSS cuenta los pasos solo */
+}
+
+/* Línea punteada que une los círculos: (1) ---- (2) ---- (3) ---- (4) */
+.pasos::before{
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 12.5%;                        /* del centro de la 1.ª columna... */
+  right: 12.5%;                       /* ...al centro de la 4.ª */
+  height: 4px;
+  z-index: 1;                         /* encima de las tarjetas, debajo de los círculos */
+  background: repeating-linear-gradient(90deg,
+    var(--color-primario) 0 12px,
+    transparent 12px 22px);
+  opacity: 0.5;
+  animation: avanzar 1.2s linear infinite;   /* los puntos "caminan" hacia el siguiente paso */
+}
+
+@keyframes avanzar{
+  to{ background-position: 22px 0; }
+}
+
+@media (max-width: 1000px){
+  .pasos{ grid-template-columns: repeat(2, 1fr); }
+  .pasos::before{ display: none; }    /* la línea solo tiene sentido en una fila */
+}
+
+@media (max-width: 600px){
+  .pasos{ grid-template-columns: 1fr; }
+}
+
+.paso{
+  position: relative;
+  padding: 50px 25px 30px;
+  border-radius: var(--radio);
+  background-color: var(--color-blanco);
+  box-shadow: var(--sombra);
+  border-bottom: 4px solid transparent;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Hover: sube, sombra coral y franja de color abajo */
+.paso:hover{
+  z-index: 3;                         /* al subir, la tarjeta tapa la línea */
+  transform: translateY(-10px);
+  box-shadow: 0 25px 45px rgba(255, 122, 89, 0.22);
+  border-bottom-color: var(--color-primario);
+}
+
+/* Círculo con el número del paso (1, 2, 3...) generado por CSS */
+.paso::before{
+  counter-increment: paso;
+  content: counter(paso);
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  font-size: 1.4rem;
+  font-weight: 700;
+  z-index: 2;                         /* encima de la línea */
+  box-shadow: 0 0 0 6px var(--color-fondo), 0 8px 20px rgba(255, 122, 89, 0.4);
+  transition: transform 0.35s ease;
+}
+
+/* El número crece al pasar el mouse por su paso */
+.paso:hover::before{
+  transform: translateX(-50%) scale(1.15);
+}
+
+/* Ícono de la acción: más grande, sobre un círculo suave */
+.paso-icono{
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.1rem;
+  color: var(--color-primario);
+  background: linear-gradient(135deg, #ffe7df, #fff3d1);
+  transition: transform var(--transicion), background var(--transicion), color var(--transicion);
+}
+
+.paso:hover .paso-icono{
+  transform: scale(1.12) rotate(-6deg);
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+}
+
+/* ----- Requisitos ----- */
+
+.requisitos{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requisitos li{
+  padding: 12px 22px;
+  border-radius: 50px;
+  background-color: var(--color-blanco);
+  border: 2px solid transparent;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.requisitos li:hover{
+  transform: translateY(-4px);
+  border-color: #ffd9cc;
+  box-shadow: 0 12px 25px rgba(255, 122, 89, 0.18);
+}
+
+.requisitos li::before{
+  content: "\f00c";                   /* palomita (fa-check) de Font Awesome */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  margin-right: 8px;
+  color: var(--color-primario);
+}

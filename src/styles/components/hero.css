@@ -1,0 +1,525 @@
+/* Portada de Inicio:
+   texto a la izquierda + a la derecha una mascota que SALE de una mancha
+   de color que cambia de forma; la escena se mueve un poco siguiendo el mouse. */
+
+.hero{
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(640px, 90vh, 880px);
+  padding: calc(var(--alto-menu) + 50px) 0 150px;   /* aire bajo el menú y espacio para la ola */
+  display: flex;
+  align-items: center;
+  color: var(--color-blanco);
+  /* Fondo limpio de la marca (sin foto): el protagonista es la mascota */
+  background-color: #1c2532;
+  background-image:
+    radial-gradient(circle at 76% 58%, rgba(255, 122, 89, 0.38), transparent 38%),
+    radial-gradient(circle at 92% 8%, rgba(255, 200, 87, 0.2), transparent 32%),
+    radial-gradient(circle at 8% 90%, rgba(255, 122, 89, 0.14), transparent 35%),
+    linear-gradient(115deg, #18202b 0%, #243041 55%, #2f3346 100%);
+}
+
+/* Mancha de luz coral decorativa */
+.hero::before{
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 89, 0.5), transparent 65%);
+  filter: blur(40px);
+  animation: latir 8s ease-in-out infinite;
+}
+
+.hero-grid{
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ===================== Texto ===================== */
+
+.hero-contenido{
+  animation: subir 0.9s ease both;
+}
+
+.hero-etiqueta{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  margin-bottom: 22px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  font-size: 0.9rem;
+}
+
+.hero-etiqueta i{
+  color: var(--color-primario);
+}
+
+.hero h1{
+  color: var(--color-blanco);
+  font-size: clamp(2.6rem, 5.5vw, 4.3rem);
+  margin-bottom: 22px;
+}
+
+/* Palabra destacada con subrayado de marcador */
+.hero h1 span{
+  color: var(--color-acento);
+  background: linear-gradient(transparent 70%, rgba(255, 122, 89, 0.55) 70%);
+}
+
+.hero p{
+  max-width: 540px;
+  font-size: 1.15rem;
+  margin-bottom: 38px;
+  opacity: 0.9;
+}
+
+.hero-botones{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ===================== Mascota saliendo de la mancha ===================== */
+
+.hero-visual{
+  --escena: 420px;                    /* tamaño de la escena: todo se calcula a partir de él */
+  position: relative;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 95px;               /* espacio para el nombre y los puntitos */
+}
+
+/* ----- Nombre de la mascota + puntitos (debajo de la escena) ----- */
+
+.hero-pie{
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-nombre{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 22px;
+  border-radius: 50px;
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.hero-nombre:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px rgba(255, 122, 89, 0.45);
+}
+
+.hero-nombre strong{
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  color: var(--color-secundario);
+}
+
+.hero-nombre span{
+  font-size: 0.85rem;
+}
+
+.hero-nombre i{
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-size: 0.8rem;
+  transition: rotate var(--transicion);
+}
+
+.hero-nombre:hover i{
+  rotate: -45deg;
+}
+
+.hero-puntos{
+  display: flex;
+  gap: 8px;
+}
+
+.hero-punto{
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.hero-punto:hover{
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* El punto activo se alarga y se pone naranja */
+.hero-punto.activo{
+  width: 26px;
+  background-color: var(--color-primario);
+}
+
+/* Escena: una "mancha" de color que cambia de forma y la mascota que
+   sale de ella. Se mueve un poco con el mouse. Todo se calcula a partir
+   de --escena. */
+.hero-escena{
+  --alto-mancha: 0.68;                /* alto de la mancha (proporción del ancho) */
+  position: relative;
+  width: var(--escena);
+  height: var(--escena);
+  /* Se desplaza un poco con el mouse (--mx y --my los pone HeroInteractivo.js).
+     Movimiento plano, sin 3D: con 3D el navegador a veces no redibujaba la mascota */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 0.25s ease-out;
+  animation: aparecer-escena 0.9s ease 0.2s backwards;
+}
+
+/* Sombra en el piso, debajo de la mancha */
+.hero-escena::after{
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+}
+
+/* Anillo punteado que gira detrás */
+.hero-anillo{
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  bottom: -7%;
+  height: calc(var(--escena) * var(--alto-mancha) + var(--escena) * 0.14);
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  animation: girar 40s linear infinite;
+}
+
+/* 1. La mancha de color.
+   Truco: los radios VERTICALES siempre son 50%, así sus costados más anchos
+   quedan siempre a media altura (ahí se juntan las dos ventanas, ver 2). */
+.hero-mancha,
+.hero-ventana-mancha{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--escena) * var(--alto-mancha));
+  border-radius: 50%;
+  animation: mancha 14s ease-in-out infinite alternate;
+}
+
+.hero-mancha{
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 45%),
+    linear-gradient(160deg, #ffc9ad 0%, #ff8f6b 55%, var(--color-primario-oscuro) 100%);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.35),
+    inset 0 -25px 45px rgba(150, 40, 20, 0.25);
+}
+
+/* 2. Dos "ventanas" con la MISMA mascota (se ven como una sola):
+      a) .hero-ventana-mancha → con la forma de la mancha: la parte de abajo
+         de la foto (cortada en recto) queda escondida por la curva.
+      b) .hero-ventana-arriba → todo lo que está por encima de la mitad de la
+         mancha, sin límites a los costados: cabezas y orejas salen completas.
+      Se juntan a media altura, justo donde la mancha es tan ancha como la foto:
+      por eso nunca aparece un corte. */
+/* Grupo con las dos ventanas de la mascota */
+.hero-mascota{
+  position: absolute;
+  inset: 0;
+}
+
+.hero-ventana{
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-ventana-arriba{
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: -30%;
+  bottom: calc(var(--escena) * var(--alto-mancha) / 2 - 1px);
+}
+
+.hero-recorte{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--escena);
+  height: var(--escena);
+  /* Ajuste por mascota (lo pone HeroCarrusel.js desde "portada" en los datos) */
+  scale: var(--escala-mascota, 1);
+  transform-origin: 50% var(--origen-mascota, 100%);
+  animation: salir-de-la-mancha 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;   /* sin rebote: si subiera de más, se vería el borde de abajo de la foto */
+}
+
+/* En la ventana de arriba la foto se acomoda para coincidir con la de abajo */
+.hero-ventana-arriba .hero-recorte{
+  left: calc(var(--escena) * 0.4);
+  bottom: calc(var(--escena) * var(--alto-mancha) / -2 - 1px);
+}
+
+/* Mientras cambia de mascota (lo pone HeroCarrusel.js):
+   la mancha se queda; la mascota se achica y se hunde en ella hasta
+   esconderse por completo.
+   Luego la nueva sube desde abajo (salir-de-la-mancha). */
+.hero-escena.cambiando .hero-recorte{
+  animation: hundirse 0.6s cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
+}
+
+
+/* En los cambios (no en la primera carga) la nueva sube enseguida */
+.hero-escena.ya-cambio .hero-recorte{
+  animation-delay: 0.05s;
+}
+
+/* 3. Adornos alrededor: destellos, huella, corazón y hueso */
+.hero-adorno{
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--t);
+  color: var(--c, var(--color-acento));
+  rotate: var(--r, 0deg);
+  animation:
+    aparecer-adorno 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) var(--d) both,
+    flotar 5s ease-in-out calc(var(--d) + 0.6s) infinite;
+}
+
+/* Destello de 4 puntas */
+.hero-destello{
+  width: var(--t);
+  height: var(--t);
+  background-color: var(--c, var(--color-acento));
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation:
+    aparecer-adorno 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) var(--d) both,
+    titilar 2.4s ease-in-out calc(var(--d) + 0.6s) infinite;
+}
+
+.a1{ --x: -10%; --y: 22%;  --t: 34px; --d: 1.0s; }
+.a2{ --x: 104%; --y: 14%;  --t: 22px; --d: 1.2s; --c: #fff; }
+.a3{ --x: 88%;  --y: -6%;  --t: 14px; --d: 1.4s; }
+.a4{ --x: -4%;  --y: 2%;   --t: 1.6rem; --r: -20deg; --d: 1.1s; --c: rgba(255, 255, 255, 0.85); }
+.a5{ --x: 100%; --y: 48%;  --t: 1.4rem; --r: 15deg;  --d: 1.3s; --c: var(--color-primario); }
+.a6{ --x: 8%;   --y: -14%; --t: 1.3rem; --r: 25deg;  --d: 1.5s; --c: var(--color-acento); }
+
+/* ===================== Tarjetas flotantes (alrededor de la escena) ===================== */
+
+.tarjeta-flotante{
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: flotar 6s ease-in-out infinite, aparecer-tarjeta 0.6s ease both;
+}
+
+/* Ícono de cada tarjeta flotante dentro de un círculo */
+.tarjeta-flotante > i{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.15rem;
+  color: var(--color-primario);
+  background-color: var(--color-blanco);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-flotante strong{
+  display: block;
+  font-size: 0.95rem;
+}
+
+.tarjeta-flotante small{
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Fuera de la zona por donde sale la mascota, para no taparla */
+.tf-1{ top: 2%;     left: -18%;  animation-delay: 0s, 1.6s; }
+.tf-2{ bottom: 18%; right: -20%; animation-delay: -2s, 1.8s; }
+
+/* ===================== Decoración ===================== */
+
+.hero-huella{
+  position: absolute;
+  z-index: 1;
+  opacity: 0.08;
+  animation: flotar 9s ease-in-out infinite;
+}
+
+.hero-huella:nth-of-type(1){ top: 18%; left: 44%; font-size: 3rem; transform: rotate(-20deg); }
+.hero-huella:nth-of-type(2){ bottom: 22%; left: 6%; font-size: 4.5rem; animation-delay: -3s; }
+.hero-huella:nth-of-type(3){ top: 12%; right: 3%; font-size: 2.5rem; animation-delay: -6s; }
+
+/* Ola inferior */
+.hero-ola{
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 1;
+}
+
+.hero-ola svg{
+  width: 100%;
+  height: 100px;
+}
+
+.hero-ola path{
+  fill: var(--color-fondo);
+}
+
+/* ===================== Animaciones ===================== */
+
+@keyframes subir{
+  from{ opacity: 0; transform: translateY(40px); }
+  to  { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flotar{
+  0%, 100%{ translate: 0 0; }
+  50%     { translate: 0 -16px; }
+}
+
+@keyframes latir{
+  0%, 100%{ transform: scale(1);   opacity: 0.8; }
+  50%     { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes aparecer-escena{
+  from{ opacity: 0; scale: 0.85; }
+  to  { opacity: 1; scale: 1; }
+}
+
+/* La mascota sube desde dentro de la mancha, con rebote */
+/* Sin transparencias: empieza escondida DEBAJO de la mancha
+   (la curva la tapa) y sube creciendo.
+   Se achica solo hasta 0.8: si fuera más chica que la mancha, se verían
+   los bordes rectos de la foto mientras sube o baja. */
+@keyframes salir-de-la-mancha{
+  from{ translate: 0 100%; scale: calc(var(--escala-mascota, 1) * 0.8); }
+  to  { translate: 0 0;    scale: var(--escala-mascota, 1); }
+}
+
+/* Al cambiar: se achica y baja hasta perderse dentro de la mancha */
+@keyframes hundirse{
+  from{ translate: 0 0;    scale: var(--escala-mascota, 1); }
+  to  { translate: 0 100%; scale: calc(var(--escala-mascota, 1) * 0.8); }
+}
+
+/* La mancha cambia de forma suavemente (radios verticales fijos en 50%) */
+@keyframes mancha{
+  0%  { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+  33% { border-radius: 60% 40% 45% 55% / 50% 50% 50% 50%; }
+  66% { border-radius: 42% 58% 62% 38% / 50% 50% 50% 50%; }
+  100%{ border-radius: 55% 45% 40% 60% / 50% 50% 50% 50%; }
+}
+
+@keyframes girar{
+  to{ rotate: 360deg; }
+}
+
+@keyframes aparecer-adorno{
+  from{ opacity: 0; scale: 0; }
+  to  { opacity: 1; scale: 1; }
+}
+
+@keyframes titilar{
+  0%, 100%{ scale: 1;   opacity: 1; }
+  50%     { scale: 0.6; opacity: 0.5; }
+}
+
+@keyframes aparecer-tarjeta{
+  from{ opacity: 0; scale: 0.8; }
+  to  { opacity: 1; scale: 1; }
+}
+
+/* ===================== Pantallas más pequeñas ===================== */
+
+/* En pantallas medianas las tarjetas flotantes se acercan para no
+   salirse de la pantalla (la portada recorta lo que sobresale) */
+@media (max-width: 1400px){
+  .tf-1{ left: -4%; }
+  .tf-2{ right: -4%; }
+}
+
+@media (max-width: 1200px){
+  .hero-visual{ --escena: 350px; }
+  .tarjeta-flotante{ padding: 12px 16px; gap: 12px; }
+  .tarjeta-flotante > i{ width: 38px; height: 38px; font-size: 1rem; }
+  .tf-2{ right: 0; bottom: 22%; }
+}
+
+@media (max-width: 900px){
+  .hero-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual{
+    --escena: 290px;
+    height: 480px;
+  }
+
+  .tarjeta-flotante{
+    display: none;
+  }
+}
+
+/* Si la persona prefiere menos movimiento: sin animaciones */
+@media (prefers-reduced-motion: reduce){
+  .hero-recorte,
+  .hero-escena.cambiando .hero-recorte,
+  .hero-mancha,
+  .hero-ventana-mancha,
+  .hero-anillo,
+  .hero-adorno{ animation: none; }
+  .hero-escena{ transition: none; }
+}
