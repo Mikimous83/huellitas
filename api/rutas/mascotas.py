@@ -6,8 +6,15 @@ import almacen
 from fotos import borrar_foto, guardar_foto, slug
 from modelos import Especie, EstadoMascota, Mascota, MascotaDatos
 from seguridad import requiere_admin
+from tiempo_real import hub
 
+# Cualquier cambio en las mascotas (crear, editar, foto, borrar) avisa a las webs
+# abiertas para que vuelvan a pedir la lista
 router = APIRouter(prefix="/api/mascotas", tags=["Mascotas"])
+
+
+def _avisar_cambio():
+    hub.avisar("mascotas")
 
 
 def _o_404(id_: str) -> dict:
@@ -48,15 +55,20 @@ def ver(id_: str):
              dependencies=[Depends(requiere_admin)], summary="Agregar mascota (admin)")
 def crear(datos: MascotaDatos):
     nueva = {"id": _id_libre(datos.nombre), **datos.model_dump(), "adoptado_el": _adoptado_el(None, datos.estado)}
-    return almacen.mascotas.agregar(nueva)
+    fila = almacen.mascotas.agregar(nueva)
+    _avisar_cambio()
+    return fila
 
 
 @router.put("/{id_}", response_model=Mascota, dependencies=[Depends(requiere_admin)],
             summary="Editar mascota (admin)")
 def editar(id_: str, datos: MascotaDatos):
     actual = _o_404(id_)
-    return almacen.mascotas.actualizar(id_, {**datos.model_dump(),
-                                             "adoptado_el": _adoptado_el(actual, datos.estado)})
+    fila = almacen.mascotas.actualizar(id_, {**datos.model_dump(), "adoptado_el": _adoptado_el(actual, datos.estado)})
+    if datos.estado == "adoptado" and actual.get("estado") != "adoptado":
+        hub.avisar("adopcion", mascota=id_, mascota_nombre=datos.nombre)
+    _avisar_cambio()
+    return fila
 
 
 def _adoptado_el(actual: dict | None, estado: str) -> str | None:
@@ -75,7 +87,9 @@ async def subir_foto(id_: str, foto: UploadFile = File(...)):
     ruta = await guardar_foto(foto, id_)
     borrar_foto(actual.get("imagen"))
     # El recorte y el fondo eran de la foto anterior: ya no coinciden con la nueva
-    return almacen.mascotas.actualizar(id_, {"imagen": ruta, "recorte": None, "fondo": None, "portada": None})
+    fila = almacen.mascotas.actualizar(id_, {"imagen": ruta, "recorte": None, "fondo": None, "portada": None})
+    _avisar_cambio()
+    return fila
 
 
 @router.delete("/{id_}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(requiere_admin)],
@@ -84,3 +98,4 @@ def eliminar(id_: str):
     m = _o_404(id_)
     almacen.mascotas.borrar(id_)
     borrar_foto(m.get("imagen"))
+    _avisar_cambio()

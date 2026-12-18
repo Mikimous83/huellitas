@@ -2271,6 +2271,113 @@
   }
 }
 
+/* ===================== Tiempo real ===================== */
+
+.en-vivo{
+  position: fixed;
+  left: 24px;
+  bottom: 90px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(360px, calc(100% - 48px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  background-color: var(--color-blanco);
+  box-shadow: 0 18px 40px rgba(45, 58, 74, 0.22);
+  animation: entrar-vivo 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes entrar-vivo{
+  from{ opacity: 0; transform: translateX(-30px) scale(0.95); }
+  to  { opacity: 1; transform: none; }
+}
+
+.en-vivo-icono{
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-primario), #ff5a8a);
+  color: var(--color-blanco);
+}
+
+.en-vivo small{
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1f9d55;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.en-vivo a,
+.en-vivo p{
+  display: block;
+  margin: 2px 0 0;
+  color: var(--color-secundario);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.en-vivo a:hover{
+  color: var(--color-primario);
+}
+
+.en-vivo button{
+  align-self: flex-start;
+  border: none;
+  background: none;
+  color: #9aa3ae;
+  cursor: pointer;
+}
+
+.visita-vivo{
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1f9d55;
+}
+
+.visita-aviso-vivo{
+  margin: 6px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #fff7e6;
+  color: #8a5a00;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: aparecer 0.3s ease;
+}
+
+.pagina-cargando{
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  color: var(--color-primario);
+  font-size: 2.6rem;
+}
+
+.pagina-cargando i{
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+@media (max-width: 600px){
+  .en-vivo{
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    max-width: none;
+  }
+}
+
 /* Movimiento reducido: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce){
   .bolsa-panel,
