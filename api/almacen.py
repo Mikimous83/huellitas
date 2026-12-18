@@ -16,7 +16,12 @@ class Coleccion:
     """Una lista de objetos guardada en datos/<nombre>.json."""
 
     def __init__(self, nombre: str):
-        self.ruta = CARPETA_DATOS / f"{nombre}.json"
+        self.nombre = nombre
+
+    @property
+    def ruta(self) -> Path:
+        # Se calcula en cada uso para que las pruebas puedan apuntar CARPETA_DATOS a una copia
+        return CARPETA_DATOS / f"{self.nombre}.json"
 
     def leer(self) -> list[dict]:
         with _candado:
