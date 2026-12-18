@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router';
 import Logo from './Logo.jsx';
 import { grupos, rutas, rutaDe } from '../../config/rutas.js';
 import { sitio } from '../../config/sitio.js';
-import { useCarrito } from '../../hooks/useCarrito.js';
+import { useUnidadesBolsa } from '../../hooks/useCarrito.js';
+import { useCarritoStore } from '../../stores/carrito.js';
 
 // Menú superior, armado a partir de config/rutas.js.
 // Efectos:
@@ -60,7 +61,8 @@ function Submenu({ nombre, paginas, alNavegar }) {
 
 export default function Menu() {
   const { pathname } = useLocation();
-  const { unidades, abrir } = useCarrito();
+  const unidades = useUnidadesBolsa();
+  const abrir = useCarritoStore((s) => s.abrir);
   const [conScroll, setConScroll] = useState(false);
   const [abierto, setAbierto] = useState(false);
 
