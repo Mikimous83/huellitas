@@ -44,8 +44,15 @@
 
 /* ===================== Texto ===================== */
 
+/* Solo se mueve, sin partir de opacidad 0: así el título (el elemento LCP)
+   cuenta como pintado desde el primer cuadro */
 .hero-contenido{
-  animation: subir 0.9s ease both;
+  animation: subir-sin-ocultar 0.9s ease both;
+}
+
+@keyframes subir-sin-ocultar{
+  from{ transform: translateY(40px); }
+  to  { transform: translateY(0); }
 }
 
 .hero-etiqueta{
@@ -165,26 +172,35 @@
 
 .hero-puntos{
   display: flex;
-  gap: 8px;
 }
 
+/* El botón mide 24 px (área táctil mínima de WCAG); el puntito se dibuja con ::before */
 .hero-punto{
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-punto::before{
+  content: "";
   width: 9px;
   height: 9px;
-  padding: 0;
-  border: none;
   border-radius: 10px;
   background-color: rgba(255, 255, 255, 0.35);
-  cursor: pointer;
   transition: width 0.35s ease, background-color 0.35s ease;
 }
 
-.hero-punto:hover{
+.hero-punto:hover::before{
   background-color: rgba(255, 255, 255, 0.7);
 }
 
 /* El punto activo se alarga y se pone naranja */
-.hero-punto.activo{
+.hero-punto.activo::before{
   width: 26px;
   background-color: var(--color-primario);
 }

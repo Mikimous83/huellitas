@@ -17,7 +17,7 @@
 }
 
 .boton-texto:hover{
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
 }
 
 .boton-icono{
@@ -628,7 +628,7 @@
 .producto-precio s{
   font-family: var(--fuente);
   font-size: 0.95rem;
-  color: #9aa3ae;
+  color: #6b7480;
 }
 
 .producto-acciones{
@@ -941,7 +941,7 @@
 .visita-hora.activa{
   border-color: var(--color-primario);
   background-color: #fff1ec;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
 }
 
 .visita-hora:disabled{
@@ -1444,7 +1444,7 @@
   padding: 4px 12px;
   border-radius: 50px;
   background-color: color-mix(in srgb, var(--color-cat) 14%, white);
-  color: color-mix(in srgb, var(--color-cat) 80%, black);
+  color: color-mix(in srgb, var(--color-cat) 62%, black);
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
@@ -1831,7 +1831,7 @@
 .directorio-beneficio:has(input:checked){
   border-color: var(--color-primario);
   background-color: #fff1ec;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
 }
 
 .directorio-beneficio input{
@@ -2213,7 +2213,7 @@
 .admin-visita-fecha strong{
   font-family: var(--fuente-titulos);
   font-size: 1.6rem;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario-texto);
 }
 
 .admin-visita-fecha small{
@@ -2357,8 +2357,18 @@
   animation: aparecer 0.3s ease;
 }
 
+/* Inicio: las secciones bajo la portada no se maquetan ni pintan hasta acercarse
+   a la pantalla. Menos trabajo de estilo/layout en el primer render = mejor LCP en celular. */
+main:has(> .hero) > section.seccion{
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* Ocupa toda la pantalla mientras llega la página: así el boletín y el pie no
+   asoman y luego saltan hacia abajo (eso disparaba el CLS a 0.30) */
 .pagina-cargando{
-  min-height: 60vh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-content: center;
   color: var(--color-primario);
