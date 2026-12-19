@@ -46,14 +46,14 @@ export const colecciones = {
     api: api.productos,
     icono: 'fa-bag-shopping',
     vacio: {
-      nombre: '', descripcion: '', precio: 0, precio_anterior: null, categoria: 'ropa', tallas: [],
+      nombre: '', descripcion: '', precio: '', precio_anterior: null, categoria: 'ropa', tallas: [],
       disponible: true, destacado: false, foto: '',
     },
     campos: [
       { clave: 'nombre', etiqueta: 'Nombre', tipo: 'texto', min: 2, max: 60 },
-      { clave: 'precio', etiqueta: 'Precio (S/)', tipo: 'numero', min: 0.5, max: 1000, paso: 0.5, ancho: 'medio' },
+      { clave: 'precio', etiqueta: 'Precio (S/)', tipo: 'numero', min: 0.1, max: 1000, paso: 0.01, ancho: 'medio' },
       {
-        clave: 'precio_anterior', etiqueta: 'Precio antes de la oferta (S/)', tipo: 'numero', min: 0.5, max: 1000, paso: 0.5,
+        clave: 'precio_anterior', etiqueta: 'Precio antes de la oferta (S/)', tipo: 'numero', min: 0.1, max: 1000, paso: 0.01,
         ancho: 'medio', opcional: true, ayuda: 'Llénalo solo si está en oferta: se muestra tachado.',
       },
       {
